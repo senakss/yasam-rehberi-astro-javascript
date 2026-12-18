@@ -1,0 +1,63 @@
+---
+import AnaSablon from "../layouts/AnaSablon.astro";
+
+const bolumler = [
+  { ad: "Psikoloji", adres: "/psikoloji", metin: "İlişkiler, duygu durum ve stres, çocuk ve ergen psikolojisi, terapi yaklaşımları." },
+  { ad: "Kişisel Gelişim", adres: "/kisisel-gelisim", metin: "Üretkenlik, özgüven, kariyer ve alışkanlıklar." },
+  { ad: "Sağlık ve Yaşam", adres: "/saglik", metin: "Beslenme, hareket, uyku ve su tüketimi." },
+  { ad: "Zihin-Beden Atölyesi", adres: "/araclar", metin: "3B vücut haritası, kısa test, egzersiz önerileri, vücut kitle indeksi, nefes, su ve uyku araçları." },
+  { ad: "İlham ve Hikayeler", adres: "/ilham-ve-hikayeler", metin: "Psikoloji alanından konuklarla video söyleşiler." },
+];
+---
+
+<AnaSablon baslik="Hakkımızda" aciklama="Yaşam Rehberi nedir, kimler için hazırlandı ve içerikler nasıl hazırlanıyor?">
+  <div class="ps hk">
+    <h1>Hakkımızda</h1>
+    <p class="ps-alt">Yaşam Rehberi, beden ve zihin sağlığını sade bir dille anlatan bir öğrenci projesidir.</p>
+
+    <section class="ps-bolum">
+      <h2>Amacımız</h2>
+      <p>Sağlıklı yaşam ve kişisel gelişim hakkında güvenilir, anlaşılır ve Türkçe bilgiye ulaşmayı kolaylaştırmak istiyoruz. Yazıları ve araçları, ilk kez bu konulara ilgi duyan genç yetişkinlerin ve öğrencilerin rahatça kullanabileceği biçimde hazırlıyoruz.</p>
+    </section>
+
+    <section class="ps-bolum">
+      <h2>Sitede neler var?</h2>
+      <ul class="hk-liste">
+        {bolumler.map((b) => (
+          <li><a href={b.adres}><strong>{b.ad}</strong><span>{b.metin}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ps-bolum">
+      <h2>İçerikleri nasıl hazırlıyoruz?</h2>
+      <p>Yazılar, Dünya Sağlık Örgütü (WHO), NHS ve American Psychological Association (APA) gibi kuruluşların yayımladığı bilgilere dayanır. Her yazının sonunda kullandığımız kaynaklar bağlantılarıyla birlikte yer alır. Freud'a ait metinler kamu malı (public domain) kaynaklardan alınmıştır. Video söyleşilerde konuklarımız kendi görüşlerini paylaşır.</p>
+      <p>Ayrıntılar için <a href="/sorumluluk-reddi">Kaynaklar ve Sorumluluk Reddi</a> sayfasına bakabilirsiniz.</p>
+    </section>
+
+    <section class="ps-bolum">
+      <h2>Önemli not</h2>
+      <p>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tanı, tedavi ya da doktor önerisi yerine geçmez. Sağlığınızla ilgili endişeniz varsa bir uzmana başvurun. Acil durumlarda 112'yi arayın.</p>
+    </section>
+
+    <section class="ps-bolum">
+      <h2>Bize ulaşın</h2>
+      <p>Önerileriniz, düzeltmeleriniz ve görüşleriniz bizim için değerli. <a href="/iletisim">İletişim</a> sayfasından bize yazabilirsiniz.</p>
+    </section>
+  </div>
+</AnaSablon>
+
+<style is:global>
+  .ps { max-width: 760px; margin: 0 auto; }
+  .ps h1 { margin-bottom: 0.3rem; }
+  .ps-alt { color: var(--soluk); margin: 0 0 2rem; }
+  .ps-bolum { padding: 1.4rem 0; border-top: 1px solid var(--kum); }
+  .ps-bolum h2 { font-size: 1.2rem; margin: 0 0 0.7rem; }
+  .ps-bolum p { margin: 0 0 0.8rem; line-height: 1.75; }
+  .ps-bolum a { color: var(--yesil); }
+  .hk-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .hk-liste a { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--kum); border-radius: 10px; background: var(--beyaz); color: var(--yazi); text-decoration: none; transition: border-color 0.2s; }
+  .hk-liste a:hover { border-color: var(--yesil); }
+  .hk-liste strong { color: var(--yesil); }
+  .hk-liste span { color: var(--soluk); font-size: 0.93rem; }
+</style>

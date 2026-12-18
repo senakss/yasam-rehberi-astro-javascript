@@ -1,0 +1,63 @@
+---
+// Ana sayfa: 6 sahneli, kaydırdıkça değişen açılış.
+// Sahnelerin çizimleri: src/components/ana-sayfa/   Stiller: src/styles/ana-sayfa.css
+// Kaydırma ve fare davranışı: public/js/ana-sayfa.js
+import AnaSablon from "../layouts/AnaSablon.astro";
+import "../styles/ana-sayfa.css";
+import Filtreler from "../components/ana-sayfa/Filtreler.astro";
+import Gok from "../components/ana-sayfa/Gok.astro";
+import Gece from "../components/ana-sayfa/Gece.astro";
+import Tepe from "../components/ana-sayfa/Tepe.astro";
+import Yesil from "../components/ana-sayfa/Yesil.astro";
+import Cizim from "../components/ana-sayfa/Cizim.astro";
+import Gundogumu from "../components/ana-sayfa/Gundogumu.astro";
+
+// Her sahnenin yazısı. "renk": yazının açık ya da koyu zemine göre rengi.
+const sahneler = [
+  { no: "01", etiket: "Başlangıç", baslik: "Küçük adımlarla daha iyi bir yaşam", metin: "Beden, zihin ve alışkanlıklarınız için sade ve uygulanabilir rehberler.", adres: "#sahne-1", dugme: "Yolculuğa başla", renk: "acik" },
+  { no: "02", etiket: "Psikoloji", baslik: "Zihnini tanı", metin: "Duygular, stres ve ilişkiler üzerine yazılar.", adres: "/psikoloji", dugme: "Psikolojiye git", renk: "acik" },
+  { no: "03", etiket: "Kişisel Gelişim", baslik: "Her alışkanlık küçük başlar", metin: "Üretkenlik, özgüven ve kariyer için küçük ve uygulanabilir adımlar.", adres: "/kisisel-gelisim", dugme: "Gelişime git", renk: "koyu" },
+  { no: "04", etiket: "Sağlık ve Yaşam", baslik: "Bedenine iyi bak", metin: "Beslenme, hareket, uyku ve su.", adres: "/saglik", dugme: "Sağlığa git", renk: "koyu" },
+  { no: "05", etiket: "Zihin-Beden Atölyesi", baslik: "Vücudunu keşfet", metin: "3B vücut haritası, testler ve hesaplayıcılar.", adres: "/araclar", dugme: "Atölyeye git", renk: "koyu" },
+  { no: "06", etiket: "İlham ve Hikayeler", baslik: "Başkalarının yolundan ilham al", metin: "Psikoloji alanından konuklarla video röportajlar.", adres: "/ilham-ve-hikayeler", dugme: "Hikâyelere git", renk: "acik" },
+];
+---
+
+<AnaSablon baslik="Ana Sayfa" aciklama="Beden, zihin ve alışkanlıklarınız için sade ve uygulanabilir rehberler.">
+  <Filtreler />
+
+  <div class="kap" id="kap">
+    <div class="sahne-kutu" id="kutu">
+      <Gok />
+      <Gece />
+      <Tepe />
+      <Yesil />
+      <Cizim />
+      <Gundogumu />
+
+      <!-- Ortak: doku, metin, sayaç -->
+      <div class="doku" aria-hidden="true"></div>
+      {sahneler.map((s, i) => (
+        <div class={`metin m-${s.renk}`} data-i={i}>
+          <p class="m-etiket"><span>{s.no}</span> / 06 — {s.etiket}</p>
+          {i === 0 ? <h1>{s.baslik}</h1> : <h2>{s.baslik}</h2>}
+          <p class="m-ozet">{s.metin}</p>
+          <a class="m-dugme" href={s.adres} data-gecis={i === 0 ? "1" : null}>{s.dugme} <span aria-hidden="true">→</span></a>
+        </div>
+      ))}
+      <nav class="noktalar" aria-label="Sahneler">
+        {sahneler.map((s, i) => <button type="button" data-i={i} aria-label={s.etiket}></button>)}
+      </nav>
+      <div class="kaydir-ipucu" id="kaydir-ipucu" aria-hidden="true"><span></span>Kaydır</div>
+    </div>
+  </div>
+
+  <section class="liste">
+    <h2>Tüm başlıklar</h2>
+    <ul>
+      {sahneler.slice(1).map((s) => <li><a href={s.adres}><span>{s.etiket}</span><span aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </section>
+</AnaSablon>
+
+<script is:inline type="module" src="/js/ana-sayfa.js"></script>

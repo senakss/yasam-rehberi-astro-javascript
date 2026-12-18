@@ -1,0 +1,12 @@
+---
+import ListeSayfasi from "../layouts/ListeSayfasi.astro";
+
+const konular = [
+  { id: "uretkenlik", baslik: "Üretkenlik ve Zaman Yönetimi", makaleler: [{ baslik: "Çoklu Görev Verimliliği Neden Düşürür?", adres: "/kisisel-gelisim/uretkenlik" }] },
+  { id: "ozguven", baslik: "Özgüven ve Özsaygı", makaleler: [{ baslik: "Özgüveni Güçlendirmek İçin 8 Pratik Adım", adres: "/kisisel-gelisim/ozguven" }] },
+  { id: "kariyer", baslik: "Kariyer ve Başarı", makaleler: [{ baslik: "Kariyer Seçimi: Dört Aşamalı Yol Haritası", adres: "/kisisel-gelisim/kariyer" }] },
+  { id: "aliskanliklar", baslik: "Alışkanlıklar ve Zihniyet", makaleler: [{ baslik: "Yeni Bir Alışkanlık Kaç Günde Oturur?", adres: "/kisisel-gelisim/aliskanliklar" }] },
+];
+---
+
+<ListeSayfasi baslik="Kişisel Gelişim" altYazi="Yaşam becerileri üzerine kısa rehberler." konular={konular} />

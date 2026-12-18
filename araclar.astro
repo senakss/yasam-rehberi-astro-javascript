@@ -1,0 +1,1858 @@
+---
+import AnaSablon from "../layouts/AnaSablon.astro";
+---
+
+<AnaSablon baslik="Araçlar" aciklama="Tıklanabilir vücut haritası, kısa test ve egzersiz fikri.">
+  <h1>Araçlar</h1>
+  <p class="arac-giris">Keşfedin, test edin, harekete geçin.</p>
+
+  <div class="arac-sekmeler" role="tablist">
+    <button class="arac-sekme aktif" data-sekme="vucut" role="tab">🧍 3B Vücut Haritası</button>
+    <button class="arac-sekme" data-sekme="organ" role="tab">🫁 İç Organlar</button>
+    <button class="arac-sekme" data-sekme="test" role="tab">📝 Kısa Test</button>
+    <button class="arac-sekme" data-sekme="egzersiz" role="tab">💪 Egzersiz Fikri</button>
+    <button class="arac-sekme" data-sekme="vki" role="tab">⚖️ Vücut Kitle İndeksi</button>
+    <button class="arac-sekme" data-sekme="nefes" role="tab">🌬️ Nefes</button>
+    <button class="arac-sekme" data-sekme="su" role="tab">💧 Su</button>
+    <button class="arac-sekme" data-sekme="uyku" role="tab">🌙 Uyku</button>
+  </div>
+
+  <!-- 1) 3B VÜCUT HARİTASI -->
+  <section class="arac-panel aktif" id="panel-vucut">
+    <h2>3B vücut haritası</h2>
+    <p class="arac-not">Sürükleyerek döndürün, kaydırarak (ya da iki parmakla) yakınlaştırın. Katman düğmeleriyle organları, damarları ve iskeleti açıp kapatın; bir parçaya tıklayın ya da aşağıdaki listeden seçin. Telefonda sayfayı kaydırmak için modelin dışına dokunun.</p>
+    <div class="v3d-katmanlar" id="v3d-katmanlar" aria-label="Katmanlar"></div>
+    <div class="v3d-cerceve" id="v3d">
+      <canvas id="v3d-canvas"></canvas>
+      <div class="v3d-ipucu" id="v3d-ipucu"></div>
+      <div class="v3d-durum" id="v3d-durum">3B model yükleniyor…</div>
+      <button class="v3d-sifirla" id="v3d-sifirla" type="button">↺ Tümünü göster</button>
+    </div>
+    <div class="v3d-chipler" id="v3d-chipler" aria-label="Parça listesi"></div>
+    <div class="organ-bilgi" id="v3d-bilgi" aria-live="polite">
+      <h3>Bir organ seçin</h3>
+      <p>Modelin üzerindeki bir organa tıklayın; kamera ona yaklaşsın, ne işe yaradığını ve nasıl koruyabileceğinizi görün.</p>
+    </div>
+  </section>
+
+  <!-- İÇ ORGANLAR -->
+  <section class="arac-panel" id="panel-organ">
+    <h2>İç organlar sistemi</h2>
+    <p class="arac-not">Bir organa ya da etikete tıklayın. Çizim şematiktir; organların boyutu ve konumu yaklaşıktır.</p>
+    <div class="organ-kutu">
+      <svg viewBox="0 0 480 500" class="organ-svg" role="group" aria-label="İç organlar şeması">
+        <!-- Vücut silueti -->
+        <defs>
+          <linearGradient id="ten-dikey" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="480">
+            <stop offset="0" style="stop-color: var(--ten1)" />
+            <stop offset="1" style="stop-color: var(--ten2)" />
+          </linearGradient>
+          <linearGradient id="ten-yan" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="320" y2="0">
+            <stop offset="0" stop-color="#000" stop-opacity="0.16" />
+            <stop offset="0.22" stop-color="#000" stop-opacity="0" />
+            <stop offset="0.78" stop-color="#000" stop-opacity="0" />
+            <stop offset="1" stop-color="#000" stop-opacity="0.16" />
+          </linearGradient>
+          <linearGradient id="solma" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="486">
+            <stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#000" />
+          </linearGradient>
+          <mask id="solma-maske" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="500"><rect x="0" y="0" width="400" height="500" fill="url(#solma)" /></mask>
+          <radialGradient id="g-beyin" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f0c3d0" /><stop offset="0.55" stop-color="#e8a3b8" /><stop offset="1" stop-color="#a77584" /></radialGradient>
+          <radialGradient id="g-akc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#eeb6b6" /><stop offset="0.55" stop-color="#e58f8f" /><stop offset="1" stop-color="#a46666" /></radialGradient>
+          <radialGradient id="g-kalp" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#db7e87" /><stop offset="0.55" stop-color="#c93a47" /><stop offset="1" stop-color="#902933" /></radialGradient>
+          <radialGradient id="g-karac" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#bd8282" /><stop offset="0.55" stop-color="#9a3f3f" /><stop offset="1" stop-color="#6e2d2d" /></radialGradient>
+          <radialGradient id="g-safra" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#a1cb8c" /><stop offset="0.55" stop-color="#6fb04f" /><stop offset="1" stop-color="#4f7e38" /></radialGradient>
+          <radialGradient id="g-bobrek" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#cc8d82" /><stop offset="0.55" stop-color="#b2503f" /><stop offset="1" stop-color="#80392d" /></radialGradient>
+          <radialGradient id="g-pank" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f5e0a2" /><stop offset="0.55" stop-color="#f0d070" /><stop offset="1" stop-color="#ac9550" /></radialGradient>
+          <radialGradient id="g-dalak" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d0abdb" /><stop offset="0.55" stop-color="#b87ec8" /><stop offset="1" stop-color="#845a90" /></radialGradient>
+          <radialGradient id="g-mide" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f1c381" /><stop offset="0.55" stop-color="#eaa43e" /><stop offset="1" stop-color="#a8762c" /></radialGradient>
+          <radialGradient id="g-mesane" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e6d7a4" /><stop offset="0.55" stop-color="#d9c274" /><stop offset="1" stop-color="#9c8b53" /></radialGradient>
+        </defs>
+        <g class="siluet" transform="translate(40,0)">
+          <g mask="url(#solma-maske)">
+            <g class="ten">
+              <path class="gov" transform="translate(200,0)" d="M0 112 L14 112 L14 126 C30 130 48 136 64 143 C88 149 104 160 110 182 C115 208 118 244 120 280 C122 304 118 326 117 346 C118 358 123 368 122 382 C120 394 108 398 104 388 C100 372 100 358 99 348 C98 322 96 300 94 270 C92 244 90 222 90 204 C88 240 82 272 82 305 C82 342 92 385 98 425 L98 480 L0 480 L-98 480 L-98 425 C-92 385 -82 342 -82 305 C-82 272 -88 240 -90 204 C-90 222 -92 244 -94 270 C-96 300 -98 322 -99 348 C-100 358 -100 372 -104 388 C-108 398 -120 394 -122 382 C-123 368 -118 358 -117 346 C-118 326 -122 304 -120 280 C-118 244 -115 208 -110 182 C-104 160 -88 149 -64 143 C-48 136 -30 130 -14 126 L-14 112 Z" />
+              <ellipse class="gov" cx="167" cy="66" rx="5" ry="9" />
+              <ellipse class="gov" cx="233" cy="66" rx="5" ry="9" />
+              <ellipse class="gov" cx="200" cy="62" rx="33" ry="43" />
+            </g>
+            <path class="golge" transform="translate(200,0)" d="M0 112 L14 112 L14 126 C30 130 48 136 64 143 C88 149 104 160 110 182 C115 208 118 244 120 280 C122 304 118 326 117 346 C118 358 123 368 122 382 C120 394 108 398 104 388 C100 372 100 358 99 348 C98 322 96 300 94 270 C92 244 90 222 90 204 C88 240 82 272 82 305 C82 342 92 385 98 425 L98 480 L0 480 L-98 480 L-98 425 C-92 385 -82 342 -82 305 C-82 272 -88 240 -90 204 C-90 222 -92 244 -94 270 C-96 300 -98 322 -99 348 C-100 358 -100 372 -104 388 C-108 398 -120 394 -122 382 C-123 368 -118 358 -117 346 C-118 326 -122 304 -120 280 C-118 244 -115 208 -110 182 C-104 160 -88 149 -64 143 C-48 136 -30 130 -14 126 L-14 112 Z" />
+            <path class="kemik" d="M196 140 C176 138 158 142 142 152 M204 140 C224 138 242 142 258 152" />
+            <path class="kemik" d="M200 148 V200" />
+            <path class="kemik" d="M196 214 C170 206 146 218 138 244 M204 214 C230 206 254 218 262 244 M196 238 C172 232 150 244 144 268 M204 238 C228 232 250 244 256 268" />
+          </g>
+        </g>
+
+        <g transform="translate(40,0)">
+          <!-- Beyin -->
+          <g class="organ" data-organ="beyin" tabindex="0" role="button" aria-label="Beyin">
+            <path d="M174 62 C170 44 184 34 198 38 C206 30 224 34 226 46 C238 46 242 62 234 70 C236 80 222 86 212 80 C204 88 186 86 184 76 C174 76 170 68 174 62 Z" fill="url(#g-beyin)" />
+            <path class="detay" d="M200 40 C196 54 204 62 200 80 M184 56 C192 58 194 52 198 56 M214 54 C220 58 226 54 230 58" />
+          </g>
+          <!-- Yemek borusu -->
+          <g class="organ" data-organ="yemekborusu" tabindex="0" role="button" aria-label="Yemek borusu">
+            <path d="M207 112 L207 226" class="tup" style="stroke:#d98f80;stroke-width:7px" />
+          </g>
+          <!-- Nefes borusu -->
+          <g class="organ" data-organ="nefesborusu" tabindex="0" role="button" aria-label="Nefes borusu">
+            <path d="M196 112 L196 188 M196 188 C190 196 180 200 172 206 M196 188 C202 196 212 200 220 206" class="tup" style="stroke:#9fc3d9;stroke-width:7px" />
+            <path class="halka-detay" d="M196 120 H196.1 M196 130 H196.1 M196 140 H196.1 M196 150 H196.1 M196 160 H196.1 M196 170 H196.1" />
+          </g>
+          <!-- Akciğerler -->
+          <g class="organ" data-organ="akciger" tabindex="0" role="button" aria-label="Akciğerler">
+            <path d="M190 178 C170 166 140 178 134 218 C130 252 138 290 162 296 C180 298 190 284 190 252 Z" fill="url(#g-akc)" />
+            <path d="M210 178 C230 166 260 178 266 218 C270 252 262 290 238 296 C220 298 210 284 210 252 Z" fill="url(#g-akc)" />
+            <path class="detay" d="M186 200 C170 206 156 224 150 250 M214 200 C230 206 244 224 250 250 M184 230 C172 238 164 252 162 268 M216 230 C228 238 236 252 238 268" />
+          </g>
+          <!-- Kalp -->
+          <g class="organ" data-organ="kalp" tabindex="0" role="button" aria-label="Kalp">
+            <path d="M222 234 C214 218 190 226 198 250 L222 280 L246 250 C254 226 230 218 222 234 Z" fill="url(#g-kalp)" />
+            <path class="detay" d="M212 236 C208 240 207 246 210 250" />
+          </g>
+          <!-- Karaciğer -->
+          <g class="organ" data-organ="karaciger" tabindex="0" role="button" aria-label="Karaciğer">
+            <path d="M136 298 C152 292 202 296 216 304 C220 326 194 340 162 336 C142 332 132 316 136 298 Z" fill="url(#g-karac)" />
+          </g>
+          <!-- Safra kesesi -->
+          <g class="organ" data-organ="safra" tabindex="0" role="button" aria-label="Safra kesesi">
+            <ellipse cx="186" cy="342" rx="7" ry="12" transform="rotate(-20 186 342)" fill="url(#g-safra)" />
+          </g>
+          <!-- Böbrekler -->
+          <g class="organ" data-organ="bobrek" tabindex="0" role="button" aria-label="Böbrekler">
+            <path d="M150 346 C140 346 136 360 140 372 C144 384 156 386 160 376 C156 370 156 360 160 354 C158 348 154 346 150 346 Z" fill="url(#g-bobrek)" />
+            <path d="M250 346 C260 346 264 360 260 372 C256 384 244 386 240 376 C244 370 244 360 240 354 C242 348 246 346 250 346 Z" fill="url(#g-bobrek)" />
+          </g>
+          <!-- Pankreas -->
+          <g class="organ" data-organ="pankreas" tabindex="0" role="button" aria-label="Pankreas">
+            <path d="M198 344 C222 334 252 332 270 340 C266 352 228 354 198 352 Z" fill="url(#g-pank)" />
+          </g>
+          <!-- Dalak -->
+          <g class="organ" data-organ="dalak" tabindex="0" role="button" aria-label="Dalak">
+            <ellipse cx="278" cy="310" rx="9" ry="17" transform="rotate(12 278 310)" fill="url(#g-dalak)" />
+          </g>
+          <!-- Mide -->
+          <g class="organ" data-organ="mide" tabindex="0" role="button" aria-label="Mide">
+            <path d="M216 300 C246 292 270 302 264 326 C260 346 238 350 228 338 C218 330 214 318 216 300 Z" fill="url(#g-mide)" />
+            <path class="detay" d="M224 306 C236 304 250 308 256 316" />
+          </g>
+          <!-- Kalın bağırsak -->
+          <g class="organ" data-organ="kalinbagirsak" tabindex="0" role="button" aria-label="Kalın bağırsak">
+            <path d="M160 450 V390 C160 376 166 370 176 370 H224 C234 370 240 376 240 390 V450" class="tup" style="stroke:#a5684c;stroke-width:14px" />
+          </g>
+          <!-- İnce bağırsak -->
+          <g class="organ" data-organ="incebagirsak" tabindex="0" role="button" aria-label="İnce bağırsak">
+            <path d="M180 382 H220 C227 382 227 391 220 391 H180 C173 391 173 400 180 400 H220 C227 400 227 409 220 409 H180 C173 409 173 418 180 418 H220 C227 418 227 427 220 427 H180 C173 427 173 436 180 436 H220" class="tup" style="stroke:#e99aa8;stroke-width:6px" />
+          </g>
+          <!-- Mesane -->
+          <g class="organ" data-organ="mesane" tabindex="0" role="button" aria-label="Mesane">
+            <path d="M188 454 C186 442 214 442 212 454 C214 470 186 470 188 454 Z" fill="url(#g-mesane)" />
+          </g>
+        </g>
+
+        <!-- Çizgiler ve etiketler -->
+        <g class="cizgiler">
+          <line x1="114" y1="110" x2="234" y2="160" /><circle cx="234" cy="160" r="2.8" />
+          <line x1="114" y1="170" x2="188" y2="232" /><circle cx="188" cy="232" r="2.8" />
+          <line x1="114" y1="230" x2="195" y2="318" /><circle cx="195" cy="318" r="2.8" />
+          <line x1="114" y1="290" x2="226" y2="342" /><circle cx="226" cy="342" r="2.8" />
+          <line x1="114" y1="350" x2="190" y2="362" /><circle cx="190" cy="362" r="2.8" />
+          <line x1="114" y1="410" x2="192" y2="415" /><circle cx="192" cy="415" r="2.8" />
+          <line x1="114" y1="470" x2="240" y2="456" /><circle cx="240" cy="456" r="2.8" />
+          <line x1="366" y1="50" x2="262" y2="56" /><circle cx="262" cy="56" r="2.8" />
+          <line x1="366" y1="110" x2="246" y2="150" /><circle cx="246" cy="150" r="2.8" />
+          <line x1="366" y1="170" x2="262" y2="248" /><circle cx="262" cy="248" r="2.8" />
+          <line x1="366" y1="230" x2="322" y2="310" /><circle cx="322" cy="310" r="2.8" />
+          <line x1="366" y1="290" x2="296" y2="322" /><circle cx="296" cy="322" r="2.8" />
+          <line x1="366" y1="350" x2="300" y2="344" /><circle cx="300" cy="344" r="2.8" />
+          <line x1="366" y1="410" x2="262" y2="400" /><circle cx="262" cy="400" r="2.8" />
+        </g>
+        <g class="etiketler">
+          <g class="etiket" data-organ="nefesborusu" tabindex="0" role="button" aria-label="Nefes borusu"><rect x="2" y="96" width="112" height="28" rx="14" /><text x="58" y="115" text-anchor="middle">Nefes borusu</text></g>
+          <g class="etiket" data-organ="akciger" tabindex="0" role="button" aria-label="Akciğer"><rect x="2" y="156" width="112" height="28" rx="14" /><text x="58" y="175" text-anchor="middle">Akciğer</text></g>
+          <g class="etiket" data-organ="karaciger" tabindex="0" role="button" aria-label="Karaciğer"><rect x="2" y="216" width="112" height="28" rx="14" /><text x="58" y="235" text-anchor="middle">Karaciğer</text></g>
+          <g class="etiket" data-organ="safra" tabindex="0" role="button" aria-label="Safra kesesi"><rect x="2" y="276" width="112" height="28" rx="14" /><text x="58" y="295" text-anchor="middle">Safra kesesi</text></g>
+          <g class="etiket" data-organ="bobrek" tabindex="0" role="button" aria-label="Böbrek"><rect x="2" y="336" width="112" height="28" rx="14" /><text x="58" y="355" text-anchor="middle">Böbrek</text></g>
+          <g class="etiket" data-organ="kalinbagirsak" tabindex="0" role="button" aria-label="Kalın bağırsak"><rect x="2" y="396" width="112" height="28" rx="14" /><text x="58" y="415" text-anchor="middle">Kalın bağırsak</text></g>
+          <g class="etiket" data-organ="mesane" tabindex="0" role="button" aria-label="Mesane"><rect x="2" y="456" width="112" height="28" rx="14" /><text x="58" y="475" text-anchor="middle">Mesane</text></g>
+          <g class="etiket" data-organ="beyin" tabindex="0" role="button" aria-label="Beyin"><rect x="366" y="36" width="112" height="28" rx="14" /><text x="422" y="55" text-anchor="middle">Beyin</text></g>
+          <g class="etiket" data-organ="yemekborusu" tabindex="0" role="button" aria-label="Yemek borusu"><rect x="366" y="96" width="112" height="28" rx="14" /><text x="422" y="115" text-anchor="middle">Yemek borusu</text></g>
+          <g class="etiket" data-organ="kalp" tabindex="0" role="button" aria-label="Kalp"><rect x="366" y="156" width="112" height="28" rx="14" /><text x="422" y="175" text-anchor="middle">Kalp</text></g>
+          <g class="etiket" data-organ="dalak" tabindex="0" role="button" aria-label="Dalak"><rect x="366" y="216" width="112" height="28" rx="14" /><text x="422" y="235" text-anchor="middle">Dalak</text></g>
+          <g class="etiket" data-organ="mide" tabindex="0" role="button" aria-label="Mide"><rect x="366" y="276" width="112" height="28" rx="14" /><text x="422" y="295" text-anchor="middle">Mide</text></g>
+          <g class="etiket" data-organ="pankreas" tabindex="0" role="button" aria-label="Pankreas"><rect x="366" y="336" width="112" height="28" rx="14" /><text x="422" y="355" text-anchor="middle">Pankreas</text></g>
+          <g class="etiket" data-organ="incebagirsak" tabindex="0" role="button" aria-label="İnce bağırsak"><rect x="366" y="396" width="112" height="28" rx="14" /><text x="422" y="415" text-anchor="middle">İnce bağırsak</text></g>
+        </g>
+      </svg>
+
+      <div class="organ-bilgi" id="organ-bilgi" aria-live="polite">
+        <h3>Başlamak için dokunun</h3>
+        <p>Bir organa ya da yandaki etiketlerden birine tıklayın; ne işe yaradığını, ilginç bir bilgiyi ve sağlık ipucunu görün.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) KISA TEST -->
+  <section class="arac-panel" id="panel-test">
+    <h2>Stres seviyeni ölç</h2>
+    <p class="arac-not">Son bir haftayı düşünerek cevaplayın. Bu test bir teşhis değil, farkındalık aracıdır.</p>
+    <div class="test-kutu" id="test-kutu"></div>
+  </section>
+
+  <!-- 3) EGZERSİZ FİKRİ -->
+  <section class="arac-panel" id="panel-egzersiz">
+    <h2>Bugün hangi egzersiz?</h2>
+    <div class="egz-form">
+      <label>Hedefiniz
+        <select id="egz-hedef">
+          <option value="enerji">⚡ Enerji</option>
+          <option value="gevsleme">🌿 Gevşeme</option>
+          <option value="guc">🏋️ Güç</option>
+        </select>
+      </label>
+      <label>Ne kadar vaktiniz var?
+        <select id="egz-sure">
+          <option value="5">5 dakika</option>
+          <option value="15">15 dakika</option>
+          <option value="30">30 dakika</option>
+        </select>
+      </label>
+      <button class="arac-dugme" id="egz-ver">Fikir ver</button>
+    </div>
+    <div class="egz-sonuc" id="egz-sonuc" aria-live="polite"></div>
+  </section>
+
+  <!-- VÜCUT KİTLE İNDEKSİ -->
+  <section class="arac-panel" id="panel-vki">
+    <h2>Vücut kitle indeksi (VKİ)</h2>
+    <p class="arac-not">Boyunuzu, kilonuzu ve yaşınızı girin; sonucu ve size uygun genel önerileri görün. Bilgileriniz hiçbir yere gönderilmez, yalnızca bu cihazda hesaplanır.</p>
+    <form class="vki-form" id="vki-form" novalidate>
+      <label>Boy (cm)
+        <input type="number" id="vki-boy" min="100" max="250" inputmode="decimal" placeholder="örn. 170" />
+      </label>
+      <label>Kilo (kg)
+        <input type="number" id="vki-kilo" min="20" max="300" inputmode="decimal" placeholder="örn. 65" />
+      </label>
+      <label>Yaş
+        <input type="number" id="vki-yas" min="1" max="120" inputmode="numeric" placeholder="örn. 25" />
+      </label>
+      <button class="arac-dugme" type="submit">Hesapla</button>
+    </form>
+    <div class="vki-sonuc" id="vki-sonuc" aria-live="polite"></div>
+  </section>
+
+  <!-- 4) NEFES -->
+  <section class="arac-panel" id="panel-nefes">
+    <h2>Nefes egzersizi</h2>
+    <p class="arac-not">4 saniye nefes al, 4 saniye tut, 6 saniye yavaşça ver. Dairenin ritmini takip edin.</p>
+    <div class="nefes-alan">
+      <div class="nefes-daire" id="nefes-daire"><span id="nefes-yazi">Hazır mısın?</span></div>
+    </div>
+    <p class="nefes-sayac" id="nefes-sayac" aria-live="polite">0 tur tamamlandı</p>
+    <div class="nefes-dugmeler"><button class="arac-dugme" id="nefes-btn">Başla</button></div>
+  </section>
+
+  <!-- 5) SU -->
+  <section class="arac-panel" id="panel-su">
+    <h2>Su takipçisi</h2>
+    <div class="su-form">
+      <label>Kilonuz (kg)
+        <input type="number" id="su-kilo" min="20" max="250" placeholder="örn. 60" />
+      </label>
+      <p class="su-hedef" id="su-hedef">Kilonuzu girin, günlük hedefinizi hesaplayalım.</p>
+    </div>
+    <div class="su-bardaklar" id="su-bardaklar"></div>
+    <div class="su-bar"><div class="su-bar-dolu" id="su-bar-dolu"></div></div>
+    <p class="su-durum" id="su-durum" aria-live="polite"></p>
+    <div class="nefes-dugmeler">
+      <button class="arac-dugme" id="su-ekle">+ 1 bardak (250 ml)</button>
+      <button class="arac-dugme ikincil" id="su-cikar">− Geri al</button>
+    </div>
+    <p class="arac-not">Bugünkü sayınız bu tarayıcıda saklanır, ertesi gün sıfırlanır. Hedef, kilo başına yaklaşık 33 ml'ye göre hesaplanır.</p>
+  </section>
+
+  <!-- 6) UYKU -->
+  <section class="arac-panel" id="panel-uyku">
+    <h2>Uyku saati hesaplayıcı</h2>
+    <p class="arac-not">Uyku 90 dakikalık döngülerle ilerler. Döngünün ortasında uyanmamak için önerilen saatlerde yatın. Uykuya dalmak için yaklaşık 15 dakika payı eklendi.</p>
+    <div class="egz-form">
+      <label>Kalkmam gereken saat
+        <input type="time" id="uyku-saat" value="07:00" />
+      </label>
+      <button class="arac-dugme" id="uyku-hesapla">Hesapla</button>
+    </div>
+    <div class="uyku-sonuc" id="uyku-sonuc" aria-live="polite"></div>
+  </section>
+
+  <p class="arac-uyari">Bu sayfadaki öneriler genel bilgilendirme amaçlıdır. Sağlık sorununuz varsa egzersize başlamadan önce doktorunuza danışın.</p>
+<style is:global>
+  .arac-giris { color: var(--soluk); margin-top: -0.5rem; }
+
+  .arac-sekmeler { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+  .arac-sekme { border: 2px solid var(--yesil); background: var(--beyaz); color: var(--yesil); padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .arac-sekme.aktif, .arac-sekme:hover { background: var(--yesil); color: #fff; }
+
+  .arac-panel { display: none; background: var(--beyaz); border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(31, 42, 38, 0.08); }
+  .arac-panel.aktif { display: block; }
+  .arac-panel h2 { margin-top: 0; }
+  .arac-not { color: var(--soluk); font-size: 0.95rem; }
+  .arac-uyari { font-size: 0.88rem; color: var(--soluk); background: var(--kum); padding: 0.8rem 1rem; border-radius: 12px; margin-top: 1.5rem; }
+  .arac-dugme { background: var(--yesil); color: #fff; border: 0; padding: 0.7rem 1.4rem; border-radius: 999px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .arac-dugme:hover { background: var(--koyu); }
+
+  /* Vücut haritası */
+  .vucut-kutu { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .vucut-svg { width: 210px; max-width: 45%; min-width: 160px; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.12)); }
+  .vucut-svg .boyun { fill: var(--kum); }
+  .vucut-svg .bolge { cursor: pointer; outline: none; }
+  .vucut-svg .z { fill: var(--kum); stroke: var(--beyaz); stroke-width: 2.5; stroke-linejoin: round; transition: fill 0.25s; }
+  .vucut-svg .bolge:hover .z, .vucut-svg .bolge:focus-visible .z { fill: #a9d1bd; }
+  .vucut-svg .bolge:focus-visible .z { stroke: var(--koyu); }
+  .vucut-svg .bolge.secili .z { fill: var(--yesil); }
+  .vucut-svg .nokta { fill: var(--yesil); pointer-events: none; transition: fill 0.25s; }
+  .vucut-svg .bolge.secili .nokta { fill: var(--beyaz); }
+  .vucut-svg .halka { fill: none; stroke: var(--yesil); stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: nabiz 2s ease-out infinite; }
+  .vucut-svg .bolge.secili .halka { stroke: var(--beyaz); }
+  @keyframes nabiz { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .vucut-svg .halka { animation: none; opacity: 0; } }
+  .vucut-bilgi { flex: 1; min-width: 240px; background: var(--zemin); border-radius: 16px; padding: 1.2rem 1.4rem; border-left: 5px solid var(--yesil); }
+  .vucut-bilgi h3 { margin-top: 0; }
+  .vucut-bilgi .mini { background: var(--beyaz); border-radius: 10px; padding: 0.6rem 0.9rem; margin-top: 0.8rem; }
+
+  /* Test */
+  .test-ilerleme { height: 8px; background: var(--kum); border-radius: 99px; overflow: hidden; margin-bottom: 0.6rem; }
+  .test-ilerleme div { height: 100%; background: var(--yesil); transition: width 0.3s; }
+  .test-sayac { color: var(--soluk); font-size: 0.9rem; margin: 0; }
+  .test-soru { font-size: 1.25rem; font-weight: 600; margin: 0.6rem 0 1rem; color: var(--koyu); }
+  .test-secenekler { display: grid; gap: 0.6rem; }
+  .test-secenek { text-align: left; background: var(--zemin); border: 2px solid transparent; border-radius: 12px; padding: 0.8rem 1rem; font-size: 1rem; cursor: pointer; font-family: inherit; color: var(--yazi); }
+  .test-secenek:hover { border-color: var(--yesil); }
+  .test-sonuc { text-align: center; padding: 1rem 0; }
+  .test-sonuc .emoji { font-size: 3rem; }
+  .test-sonuc .puan { font-size: 1.1rem; color: var(--soluk); }
+
+  /* Egzersiz */
+  .egz-form { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+  .egz-form label { display: grid; gap: 0.3rem; font-weight: 600; color: var(--koyu); }
+  .egz-form select { padding: 0.6rem 0.8rem; border-radius: 10px; border: 2px solid var(--kum); font-size: 1rem; background: var(--beyaz); font-family: inherit; }
+  .egz-sonuc { margin-top: 1.4rem; }
+  .egz-kart { background: var(--zemin); border-radius: 16px; padding: 1.2rem 1.4rem; border-left: 5px solid var(--yesil); }
+  .egz-kart h3 { margin-top: 0; }
+  .egz-kart ol { padding-left: 1.3rem; }
+  .egz-kart .ipucu { color: var(--soluk); font-size: 0.95rem; margin-bottom: 0; }
+
+  /* Nefes */
+  .nefes-alan { display: flex; justify-content: center; align-items: center; height: 280px; }
+  .nefes-daire { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8fc4af, var(--yesil)); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; box-shadow: 0 0 0 14px rgba(47,111,94,0.12), 0 0 0 30px rgba(47,111,94,0.06); transform: scale(1); transition: transform 4s ease-in-out; }
+  .nefes-sayac { text-align: center; color: var(--soluk); margin: 0.5rem 0 1rem; }
+  .nefes-dugmeler { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+  .arac-dugme.ikincil { background: var(--kum); color: var(--koyu); }
+  .arac-dugme.ikincil:hover { background: #d9cdb6; }
+
+  /* Su */
+  .su-form { display: flex; gap: 1.2rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1rem; }
+  .su-form label, .egz-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.95rem; color: var(--soluk); }
+  .su-form input, .egz-form input { padding: 0.55rem 0.8rem; border: 2px solid var(--kum); border-radius: 10px; font-size: 1rem; font-family: inherit; width: 150px; }
+  .su-hedef { margin: 0; font-weight: 600; color: var(--koyu); }
+  .su-bardaklar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; min-height: 44px; }
+  .bardak { width: 34px; height: 44px; border: 2px solid var(--yesil); border-radius: 4px 4px 10px 10px; background: var(--beyaz); position: relative; overflow: hidden; }
+  .bardak.dolu::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80%; background: linear-gradient(#9fd3e8, #4fa6c9); }
+  .su-bar { height: 12px; background: var(--kum); border-radius: 999px; overflow: hidden; }
+  .su-bar-dolu { height: 100%; width: 0; background: linear-gradient(90deg, #7cc3dd, #3f94b8); border-radius: 999px; transition: width 0.4s; }
+  .su-durum { text-align: center; font-weight: 600; color: var(--koyu); }
+
+  /* Uyku */
+  .uyku-sonuc { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .uyku-kart { flex: 1; min-width: 130px; background: var(--zemin); border-radius: 14px; padding: 1rem; text-align: center; border-top: 4px solid var(--kum); }
+  .uyku-kart.iyi { border-top-color: var(--yesil); }
+  .uyku-kart strong { display: block; font-size: 1.6rem; color: var(--koyu); }
+  .uyku-kart span { font-size: 0.85rem; color: var(--soluk); }
+
+  /* İç organlar */
+  .organ-kutu { display: flex; flex-direction: column; gap: 1.2rem; align-items: center; }
+  .organ-svg { width: 100%; max-width: 560px; height: auto; }
+  .organ-svg .siluet .gov { fill: url(#ten-dikey); stroke: none; }
+  .organ-svg .siluet .golge { fill: url(#ten-yan); stroke: none; pointer-events: none; }
+  .organ-svg .siluet .kemik { fill: none; stroke: rgba(0, 0, 0, 0.10); stroke-width: 1.6; stroke-linecap: round; }
+  .organ-svg .siluet .ten { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.16)); }
+  .organ-svg { --ten1: #efdcc0; --ten2: #d8bd96; }
+  :root[data-tema="koyu"] .organ-svg { --ten1: #3b4b44; --ten2: #2a3731; }
+  :root[data-tema="koyu"] .organ-svg .siluet .kemik { stroke: rgba(255, 255, 255, 0.10); }
+  .organ-svg .organ { cursor: pointer; outline: none; }
+  .organ-svg .organ path, .organ-svg .organ ellipse { stroke: rgba(0,0,0,0.25); stroke-width: 1.2; transition: filter 0.2s; }
+  .organ-svg .organ .tup { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .organ-svg .organ .detay { fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 1.4; stroke-linecap: round; }
+  .organ-svg .organ .halka-detay { fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 7; stroke-dasharray: 1 9; stroke-linecap: butt; }
+  .organ-svg .organ:hover path, .organ-svg .organ:hover ellipse,
+  .organ-svg .organ.vurgu path, .organ-svg .organ.vurgu ellipse,
+  .organ-svg .organ:focus-visible path { filter: brightness(1.18) drop-shadow(0 0 4px rgba(255,255,255,0.8)); }
+  .organ-svg .organ.secili path, .organ-svg .organ.secili ellipse { filter: brightness(1.12) drop-shadow(0 0 6px var(--yesil)); stroke: var(--yazi); stroke-width: 2; }
+  .organ-svg .organ.secili .detay { stroke: rgba(255,255,255,0.7); }
+  .organ-svg .cizgiler line { stroke: var(--soluk); stroke-width: 1; opacity: 0.7; }
+  .organ-svg .cizgiler circle { fill: var(--yazi); opacity: 0.8; }
+  .organ-svg .etiket { cursor: pointer; outline: none; }
+  .organ-svg .etiket rect { fill: var(--beyaz); stroke: var(--yesil); stroke-width: 1.5; transition: fill 0.2s; }
+  .organ-svg .etiket text { font-size: 14px; fill: var(--yazi); font-weight: 600; pointer-events: none; }
+  .organ-svg .etiket:hover rect, .organ-svg .etiket.vurgu rect, .organ-svg .etiket:focus-visible rect { fill: var(--kum); }
+  .organ-svg .etiket.secili rect { fill: var(--yesil); }
+  .organ-svg .etiket.secili text { fill: #fff; }
+  .organ-bilgi { width: 100%; background: var(--zemin); border-radius: 16px; padding: 1.2rem 1.4rem; border-left: 5px solid var(--yesil); }
+  .organ-bilgi h3 { margin-top: 0; }
+  .organ-bilgi .mini { background: var(--beyaz); border-radius: 10px; padding: 0.6rem 0.9rem; margin-top: 0.6rem; }
+  :root[data-tema="koyu"] .organ-svg .etiket.secili text { color: #0f1a16; fill: #0f1a16; }
+
+  /* 3B model */
+  .model3d-cerceve { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 320px; border-radius: 16px; overflow: hidden; background: var(--kum); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15); }
+  .model3d-cerceve iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .model3d-kaynak { font-size: 0.85rem; color: var(--soluk); margin: 0.8rem 0 0; }
+
+  /* 3B vücut */
+  .v3d-cerceve { position: relative; width: 100%; height: clamp(400px, 64vw, 580px); border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 28%, #2a4d44 0%, #12211d 62%, #0a1210 100%); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+  .v3d-cerceve canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .v3d-cerceve canvas.tutuyor { cursor: grabbing; }
+  .v3d-ipucu { position: absolute; display: none; pointer-events: none; background: rgba(10, 18, 16, 0.88); color: #fff; padding: 0.3rem 0.7rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; z-index: 3; border: 1px solid rgba(143, 224, 196, 0.5); }
+  .v3d-durum { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; color: #cfe9df; font-size: 1rem; z-index: 2; }
+  .v3d-sifirla { position: absolute; top: 12px; right: 12px; display: none; z-index: 3; background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; backdrop-filter: blur(4px); }
+  .v3d-sifirla:hover { background: rgba(255, 255, 255, 0.26); }
+  .v3d-katmanlar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+  .v3d-katman { border: 1.5px solid var(--yesil); background: var(--beyaz); color: var(--yazi); padding: 0.4rem 0.95rem; border-radius: 999px; font-size: 0.92rem; cursor: pointer; font-family: inherit; opacity: 0.75; }
+  .v3d-katman[aria-pressed="true"] { background: var(--yesil); color: #fff; opacity: 1; }
+  :root[data-tema="koyu"] .v3d-katman[aria-pressed="true"] { color: #0f1a16; }
+  .v3d-grup { width: 100%; font-size: 0.8rem; font-weight: 600; opacity: 0.7; margin: 0.35rem 0 0; }
+  .v3d-chipler { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0; }
+  .v3d-chip { border: 1.5px solid var(--yesil); background: var(--beyaz); color: var(--yazi); padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+  .v3d-chip:hover { background: var(--kum); }
+  .v3d-chip.aktif { background: var(--yesil); color: #fff; }
+  :root[data-tema="koyu"] .v3d-chip.aktif { color: #0f1a16; }
+</style>
+
+<script is:inline>
+  // ---------- Sekmeler ----------
+  var sekmeler = document.querySelectorAll(".arac-sekme");
+  var paneller = document.querySelectorAll(".arac-panel");
+  sekmeler.forEach(function (s) {
+    s.addEventListener("click", function () {
+      sekmeler.forEach(function (x) { x.classList.remove("aktif"); });
+      paneller.forEach(function (p) { p.classList.remove("aktif"); });
+      s.classList.add("aktif");
+      document.getElementById("panel-" + s.dataset.sekme).classList.add("aktif");
+    });
+  });
+
+  // ---------- 2) Kısa test ----------
+  var sorular = [
+    { s: "Uykuya dalmakta ya da uykuda kalmakta zorlandınız mı?", c: ["Hiç", "Bazen", "Sık sık"] },
+    { s: "Kendinizi gergin ya da huzursuz hissettiniz mi?", c: ["Hiç", "Bazen", "Sık sık"] },
+    { s: "Dikkatinizi toplamakta zorlandınız mı?", c: ["Hiç", "Bazen", "Sık sık"] },
+    { s: "Kendinize dinlenmek için zaman ayırabildiniz mi?", c: ["Evet, düzenli", "Bazen", "Hayır"] },
+    { s: "Küçük şeyler sizi kolayca sinirlendirdi mi?", c: ["Hiç", "Bazen", "Sık sık"] }
+  ];
+  var sonuclar = [
+    { max: 3, emoji: "😊", baslik: "Düşük stres", yazi: "Dengeli görünüyorsunuz. Uyku, hareket ve dinlenme düzeninizi koruyun." },
+    { max: 6, emoji: "😐", baslik: "Orta düzey stres", yazi: "Biraz yüklenmiş olabilirsiniz. Günlük 10 dakikalık yürüyüş, nefes çalışması ve ekran molaları iyi gelir." },
+    { max: 10, emoji: "😮‍💨", baslik: "Yüksek stres", yazi: "Yoğun bir dönemden geçiyor olabilirsiniz. Dinlenmeye öncelik verin, güvendiğiniz biriyle konuşun. Bu durum uzun sürüyorsa bir uzmandan destek alın." }
+  ];
+  var testKutu = document.getElementById("test-kutu");
+  var adim = 0, puan = 0;
+  function testCiz() {
+    if (adim >= sorular.length) {
+      var r = sonuclar.find(function (x) { return puan <= x.max; });
+      testKutu.innerHTML =
+        "<div class='test-sonuc'><div class='emoji'>" + r.emoji + "</div><h3>" + r.baslik + "</h3>" +
+        "<p class='puan'>Puanınız: " + puan + " / " + (sorular.length * 2) + "</p><p>" + r.yazi + "</p>" +
+        "<button class='arac-dugme' id='test-tekrar'>Testi tekrarla</button></div>";
+      document.getElementById("test-tekrar").addEventListener("click", function () { adim = 0; puan = 0; testCiz(); });
+      return;
+    }
+    var q = sorular[adim];
+    var yuzde = Math.round((adim / sorular.length) * 100);
+    var html = "<div class='test-ilerleme'><div style='width:" + yuzde + "%'></div></div>" +
+      "<p class='test-sayac'>Soru " + (adim + 1) + " / " + sorular.length + "</p>" +
+      "<p class='test-soru'>" + q.s + "</p><div class='test-secenekler'>";
+    q.c.forEach(function (c, i) { html += "<button class='test-secenek' data-puan='" + i + "'>" + c + "</button>"; });
+    html += "</div>";
+    testKutu.innerHTML = html;
+    testKutu.querySelectorAll(".test-secenek").forEach(function (b) {
+      b.addEventListener("click", function () { puan += Number(b.dataset.puan); adim++; testCiz(); });
+    });
+  }
+  testCiz();
+
+  // ---------- 3) Egzersiz fikri ----------
+  var egzersizler = [
+    { hedef: "enerji", sure: 5, ad: "Uyanış serisi", adimlar: ["30 sn yerinde tempolu yürüyüş", "30 sn kol daireleri", "30 sn dizleri yukarı çekme", "Bu üçlüyü 3 tur tekrarlayın"], ipucu: "Sabah ya da öğleden sonra enerjiniz düştüğünde ideal." },
+    { hedef: "enerji", sure: 15, ad: "Tempolu yürüyüş", adimlar: ["10 dakika tempolu yürüyüş (konuşabilecek ama şarkı söyleyemeyecek hızda)", "5 dakika baldır ve kalça esnetme"], ipucu: "Dışarı çıkabiliyorsanız gün ışığından da faydalanın." },
+    { hedef: "enerji", sure: 30, ad: "Aralıklı yürüyüş", adimlar: ["3 dk yavaş ısınma yürüyüşü", "2 dk tempolu, 2 dk normal tempo; bunu 5 kez yapın", "5 dk yavaş yürüyerek soğuyun"], ipucu: "Yorulursanız tempolu bölümleri kısaltın." },
+    { hedef: "gevsleme", sure: 5, ad: "Boyun, omuz ve nefes molası", adimlar: ["Her yana 20 sn boyun esnetme", "Omuzları 10 kez geriye çevirme", "4 sn nefes al, 6 sn ver; 10 tekrar"], ipucu: "Ekran başında çalışırken ara vermek için çok uygun." },
+    { hedef: "gevsleme", sure: 15, ad: "Yerde esneme akışı", adimlar: ["Kedi-inek hareketi: 2 dk", "Çocuk pozu: 2 dk", "Sırtüstü yatıp dizleri göğse çekme: 2 dk", "Yan yatarak omurga bükme: her yana 2 dk", "Son 5 dk sessizce yatıp nefesinizi izleyin"], ipucu: "Hareketleri ağrı hissetmeyeceğiniz kadar yapın." },
+    { hedef: "gevsleme", sure: 30, ad: "Sakin yürüyüş ve nefes", adimlar: ["Telefonu sessize alıp 20 dk yavaş tempoda yürüyün", "Etrafınızdaki sesleri ve kokuları fark edin", "Son 10 dk oturup 4-6 nefes çalışması yapın"], ipucu: "Müzik yerine doğal sesleri dinlemeyi deneyin." },
+    { hedef: "guc", sure: 5, ad: "Mini güç seti", adimlar: ["10 duvar şınavı", "10 sandalyeye oturup kalkma", "20 sn plank", "2 tur yapın"], ipucu: "Her gün yaparak alışkanlık haline getirin." },
+    { hedef: "guc", sure: 15, ad: "Vücut ağırlığı devresi", adimlar: ["30 sn çalış, 30 sn dinlen", "Squat, dizde şınav, köprü, plank sırayla", "Toplam 3 tur"], ipucu: "Formunuz bozuluyorsa hareketi yavaşlatın." },
+    { hedef: "guc", sure: 30, ad: "Tam vücut antrenmanı", adimlar: ["5 dk ısınma: yerinde yürüyüş ve eklem çevirme", "45 sn çalış, 15 sn dinlen: squat, şınav, öne adım atma (lunge), plank", "Dört hareketi 4 tur yapın", "5 dk esneme ile bitirin"], ipucu: "İlk haftalarda tur sayısını 2 ile başlatabilirsiniz." }
+  ];
+  var egzSonuc = document.getElementById("egz-sonuc");
+  document.getElementById("egz-ver").addEventListener("click", function () {
+    var hedef = document.getElementById("egz-hedef").value;
+    var sure = Number(document.getElementById("egz-sure").value);
+    var uygun = egzersizler.filter(function (e) { return e.hedef === hedef && e.sure <= sure; });
+    var e = uygun[Math.floor(Math.random() * uygun.length)];
+    var html = "<div class='egz-kart'><h3>" + e.ad + " · " + e.sure + " dk</h3><ol>";
+    e.adimlar.forEach(function (a) { html += "<li>" + a + "</li>"; });
+    html += "</ol><p class='ipucu'>💡 " + e.ipucu + "</p></div>";
+    egzSonuc.innerHTML = html;
+  });
+
+  // ---------- 4) Nefes ----------
+  var nDaire = document.getElementById("nefes-daire");
+  var nYazi = document.getElementById("nefes-yazi");
+  var nSayac = document.getElementById("nefes-sayac");
+  var nBtn = document.getElementById("nefes-btn");
+  var nAdimlar = [
+    { yazi: "Nefes al", sn: 4, olcek: 1.9 },
+    { yazi: "Tut", sn: 4, olcek: 1.9 },
+    { yazi: "Yavaşça ver", sn: 6, olcek: 1 }
+  ];
+  var nCalisiyor = false, nAdim = 0, nTur = 0, nZaman = null;
+  function nefesAdim() {
+    if (!nCalisiyor) return;
+    var a = nAdimlar[nAdim];
+    nYazi.textContent = a.yazi;
+    nDaire.style.transition = "transform " + a.sn + "s ease-in-out";
+    nDaire.style.transform = "scale(" + a.olcek + ")";
+    nZaman = setTimeout(function () {
+      nAdim++;
+      if (nAdim >= nAdimlar.length) { nAdim = 0; nTur++; nSayac.textContent = nTur + " tur tamamlandı"; }
+      nefesAdim();
+    }, a.sn * 1000);
+  }
+  nBtn.addEventListener("click", function () {
+    if (nCalisiyor) {
+      nCalisiyor = false; clearTimeout(nZaman);
+      nDaire.style.transition = "transform 1s"; nDaire.style.transform = "scale(1)";
+      nYazi.textContent = "Hazır mısın?"; nBtn.textContent = "Başla";
+    } else {
+      nCalisiyor = true; nAdim = 0; nTur = 0; nSayac.textContent = "0 tur tamamlandı";
+      nBtn.textContent = "Durdur"; nefesAdim();
+    }
+  });
+  sekmeler.forEach(function (s) {
+    s.addEventListener("click", function () {
+      if (s.dataset.sekme !== "nefes" && nCalisiyor) nBtn.click();
+    });
+  });
+
+  // ---------- 5) Su takipçisi ----------
+  function bugunAnahtar() { return "su-" + new Date().toISOString().slice(0, 10); }
+  function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var suSayi = parseInt(oku(bugunAnahtar()) || "0", 10);
+  var suHedefBardak = 8;
+  var suKilo = document.getElementById("su-kilo");
+  var suHedefEl = document.getElementById("su-hedef");
+  var suBardaklar = document.getElementById("su-bardaklar");
+  var suBar = document.getElementById("su-bar-dolu");
+  var suDurum = document.getElementById("su-durum");
+  var kayitliKilo = oku("su-kilo");
+  if (kayitliKilo) suKilo.value = kayitliKilo;
+  function suCiz() {
+    var toplam = Math.max(suHedefBardak, suSayi);
+    var h = "";
+    for (var i = 0; i < toplam; i++) h += "<div class='bardak" + (i < suSayi ? " dolu" : "") + "'></div>";
+    suBardaklar.innerHTML = h;
+    var yuzde = Math.min(100, Math.round(suSayi / suHedefBardak * 100));
+    suBar.style.width = yuzde + "%";
+    suDurum.textContent = suSayi >= suHedefBardak
+      ? "🎉 Bugünkü hedefe ulaştınız! (" + suSayi + " bardak)"
+      : suSayi + " / " + suHedefBardak + " bardak (" + (suSayi * 250) + " ml)";
+  }
+  function hedefHesapla() {
+    var kg = parseFloat(suKilo.value);
+    if (kg >= 20 && kg <= 250) {
+      var ml = Math.round(kg * 33 / 50) * 50;
+      suHedefBardak = Math.max(4, Math.round(ml / 250));
+      suHedefEl.textContent = "Günlük hedefiniz: yaklaşık " + (ml / 1000).toFixed(2).replace(".", ",") + " litre ≈ " + suHedefBardak + " bardak";
+      yaz("su-kilo", String(kg));
+    } else {
+      suHedefBardak = 8;
+      suHedefEl.textContent = "Kilonuzu girin, günlük hedefinizi hesaplayalım. (Şimdilik 8 bardak)";
+    }
+    suCiz();
+  }
+  suKilo.addEventListener("input", hedefHesapla);
+  document.getElementById("su-ekle").addEventListener("click", function () { suSayi++; yaz(bugunAnahtar(), String(suSayi)); suCiz(); });
+  document.getElementById("su-cikar").addEventListener("click", function () { if (suSayi > 0) { suSayi--; yaz(bugunAnahtar(), String(suSayi)); suCiz(); } });
+  hedefHesapla();
+
+  // ---------- 6) Uyku hesaplayıcı ----------
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  document.getElementById("uyku-hesapla").addEventListener("click", function () {
+    var v = document.getElementById("uyku-saat").value;
+    var kutu = document.getElementById("uyku-sonuc");
+    if (!v) { kutu.innerHTML = "<p>Lütfen bir saat seçin.</p>"; return; }
+    var parca = v.split(":");
+    var kalk = parseInt(parca[0], 10) * 60 + parseInt(parca[1], 10);
+    var h = "";
+    [6, 5, 4, 3].forEach(function (d) {
+      var yat = ((kalk - d * 90 - 15) % 1440 + 1440) % 1440;
+      var saat = d * 1.5;
+      h += "<div class='uyku-kart" + (d >= 5 ? " iyi" : "") + "'><strong>" + iki(Math.floor(yat / 60)) + ":" + iki(yat % 60) + "</strong><span>" + d + " döngü · " + String(saat).replace(".", ",") + " saat uyku" + (d >= 5 ? " ✓" : "") + "</span></div>";
+    });
+    kutu.innerHTML = h + "<p class='arac-not' style='width:100%'>Yetişkinler için 5-6 döngü (7,5-9 saat) önerilir.</p>";
+  });
+
+  // ---------- İç organlar ----------
+  var organlar = {
+    beyin: { ad: "🧠 Beyin", gorev: "Sinir sisteminin merkezidir; düşünme, hafıza, duygular ve hareketlerin kontrolü burada yapılır.", ilginc: "Vücut ağırlığının yaklaşık %2'si kadardır ama enerjinin yaklaşık beşte birini kullanır.", ipucu: "Düzenli uyku ve fiziksel aktivite hafıza ve odaklanmayı destekler." },
+    yemekborusu: { ad: "🍽️ Yemek borusu", gorev: "Yutulan besinleri kas hareketleriyle (peristaltik hareket) ağızdan mideye taşıyan yaklaşık 25 cm'lik bir tüptür.", ilginc: "Besinler yer çekimine değil kas dalgalarına dayanarak ilerler; baş aşağı yatarken bile yutabilirsiniz.", ipucu: "Yavaş yiyin, iyi çiğneyin ve yatmadan hemen önce ağır yemekten kaçının." },
+    nefesborusu: { ad: "🌬️ Nefes borusu", gorev: "Soluduğunuz havayı gırtlaktan akciğerlere taşır. Halka şeklindeki kıkırdaklar onu açık tutar.", ilginc: "Yaklaşık 10-12 cm uzunluğundadır ve içi, tozu tutan ince bir mukusla kaplıdır.", ipucu: "Sigara dumanından ve yoğun tozdan uzak durun." },
+    akciger: { ad: "🫁 Akciğerler", gorev: "Oksijeni kana verir, karbondioksiti vücuttan atar. Bu işlem gaz alışverişi olarak adlandırılır.", ilginc: "Hava keseciklerinin (alveol) sayısı yüz milyonları bulur; yüzeyleri açılsa büyük bir alan kaplar.", ipucu: "Tempolu yürüyüş ve derin nefes egzersizleri akciğer kapasitesini destekler." },
+    kalp: { ad: "❤️ Kalp", gorev: "Kanı tüm vücuda pompalayarak oksijen ve besinlerin hücrelere ulaşmasını sağlar.", ilginc: "Bir günde yaklaşık 100 bin kez atar. Yumruk büyüklüğündedir ve vücudun sol tarafına doğru durur.", ipucu: "Haftada en az 150 dakika orta tempolu hareket kalp sağlığını destekler." },
+    karaciger: { ad: "🟤 Karaciğer", gorev: "En büyük iç organdır; zararlı maddeleri süzer, safra üretir ve enerjiyi depolar.", ilginc: "Hasar gördüğünde kendini yenileyebilen nadir organlardandır.", ipucu: "Alkolü ve aşırı yağlı beslenmeyi sınırlamak karaciğeri korur." },
+    safra: { ad: "🟢 Safra kesesi", gorev: "Karaciğerin ürettiği safrayı depolar ve yağların sindirimi için ince bağırsağa verir.", ilginc: "Küçük bir armut büyüklüğündedir ve yalnızca yaklaşık 50 ml safra depolar.", ipucu: "Dengeli yağ tüketimi ve ani aşırı kilo kaybından kaçınmak safra sorunlarını azaltır." },
+    bobrek: { ad: "🫘 Böbrekler", gorev: "Kanı süzer, atıkları idrar olarak dışarı atar, su-tuz dengesini ve tansiyonu dengeler.", ilginc: "Fasulye şeklindeki bu iki organ, günde yüzlerce litre kanı süzer.", ipucu: "Gün içinde yeterli su için ve tuz tüketimini azaltın." },
+    kalinbagirsak: { ad: "🟫 Kalın bağırsak", gorev: "Besinlerden kalan suyu ve mineralleri emer, geriye kalanı dışkıya dönüştürür.", ilginc: "Yaklaşık 1,5 metredir ve milyarlarca yararlı bakteriye (bağırsak florası) ev sahipliği yapar.", ipucu: "Lifli besinler (sebze, baklagil, tam tahıl) bağırsak düzenini destekler." },
+    incebagirsak: { ad: "🪱 İnce bağırsak", gorev: "Sindirimin büyük kısmı ve besinlerin kana geçişi (emilim) burada gerçekleşir.", ilginc: "Yaklaşık 6 metre uzunluğundadır; kıvrımları sayesinde geniş bir emilim yüzeyi sağlar.", ipucu: "Çeşitli besinler tüketin ve yeterli su için." },
+    mide: { ad: "🥣 Mide", gorev: "Yiyecekleri mide asidi ve kas hareketleriyle parçalayıp ince bağırsağa hazırlar.", ilginc: "Mide asidi çok güçlüdür ama mide duvarını koruyan mukus tabakası onu yıpranmaktan korur.", ipucu: "Öğün atlamamak ve yavaş yemek mide rahatlığını destekler." },
+    dalak: { ad: "🟣 Dalak", gorev: "Kanı süzer, yaşlanmış kan hücrelerini ayıklar ve bağışıklık sistemine katkı verir.", ilginc: "Yaklaşık yumruk büyüklüğündedir ve karnın sol üst tarafında bulunur.", ipucu: "Karın bölgesine darbe riski olan sporlarda koruyucu önlemler alın." },
+    pankreas: { ad: "🟡 Pankreas", gorev: "Besinleri parçalayan sindirim enzimlerini ve kandaki şekeri dengeleyen insülini üretir.", ilginc: "Aynı anda hem sindirim sisteminin hem de hormon sisteminin parçasıdır.", ipucu: "Şekerli içecekleri azaltmak ve düzenli hareket etmek pankreası rahatlatır." },
+    mesane: { ad: "💧 Mesane", gorev: "Böbreklerden gelen idrarı biriktirir ve uygun zamanda dışarı atılmasını sağlar.", ilginc: "Yetişkinlerde yaklaşık 400-500 ml idrar depolayabilir.", ipucu: "Yeterli su için ve idrarı uzun süre tutmaktan kaçının." },
+    aort: { ad: "🔴 Aort (ana atardamar)", gorev: "Kalbin sol karıncığından çıkan, vücudun en büyük atardamarıdır; oksijenli kanı tüm vücuda dağıtır. Göğüs ve karın boyunca iner, leğen hizasında iki iliyak arterine ayrılır.", ilginc: "Çapı bahçe hortumu kalınlığındadır (yaklaşık 2-3 cm) ve duvarı kalbin her atışındaki basınca dayanacak kadar esnektir.", ipucu: "Tansiyonu kontrol altında tutmak, sigaradan kaçınmak ve düzenli hareket etmek aort sağlığını korur." },
+    karotis: { ad: "🔴 Şah damarları (karotis)", gorev: "Boynun iki yanından geçerek beyne ve yüze oksijenli kan taşıyan atardamarlardır.", ilginc: "Beyin vücut ağırlığının yalnızca %2'si kadar olduğu halde kalbin pompaladığı kanın yaklaşık %15-20'sini alır.", ipucu: "Boyunda nabız ararken parmaklarınızla hafifçe dokunun, bastırmayın." },
+    juguler: { ad: "🔵 Juguler toplardamarlar", gorev: "Beyinden ve yüzden dönen oksijeni azalmış kanı boyundan geçirerek kalbe götüren toplardamarlardır.", ilginc: "Dış juguler ven bazı insanlarda boyunda, derinin hemen altında görülebilir.", ipucu: "Gün içinde yeterli su içmek kan dolaşımının rahat çalışmasına yardımcı olur." },
+    koldamar: { ad: "🩸 Kol damarları", gorev: "Omuzdan ele uzanan atardamarlar kolu besler, toplardamarlar kanı kalbe geri taşır. Nabız ve tansiyon çoğunlukla dirsek ve bilekteki damarlardan ölçülür.", ilginc: "Bilekte baş parmak tarafında hissettiğiniz nabız, radiyal arterin atışıdır.", ipucu: "Tansiyon ölçerken ya da kan verirken kolunuzu gevşek bırakın." },
+    bacakdamar: { ad: "🩸 Bacak damarları", gorev: "Leğenden ayağa inen femoral atardamar ve ona eşlik eden toplardamar bacağı besler ve kanı kalbe geri taşır.", ilginc: "Bacak toplardamarlarındaki tek yönlü kapakçıklar ve baldır kasları, kanı yer çekimine karşı kalbe doğru iter.", ipucu: "Uzun süre hareketsiz kalmayın; ayağa kalkıp yürümek dolaşımı destekler." },
+    altvenakava: { ad: "🔵 Alt ana toplardamar", gorev: "Bacaklardan ve karından dönen kanı toplayıp kalbin sağ kulakçığına taşıyan en büyük toplardamarlardan biridir.", ilginc: "Karaciğerin arka yüzünden geçer ve böbreklerden gelen toplardamarları da alır.", ipucu: "Düzenli yürüyüş bacaklardan kalbe kan dönüşünü destekler." },
+    bobrekdamar: { ad: "🩸 Böbrek damarları", gorev: "Böbrek atardamarı kanı süzülmek üzere böbreğe getirir, böbrek toplardamarı süzülmüş kanı alt ana toplardamara taşır.", ilginc: "Kalbin pompaladığı kanın yaklaşık beşte biri her dakika böbreklerden geçer.", ipucu: "Tansiyonunuzu düzenli ölçtürmek böbrek damarlarının sağlığı için önemlidir." },
+    portal: { ad: "🟣 Portal ven ve sindirim damarları", gorev: "Mide ve bağırsaklardan emilen besinlerle dolu kanı karaciğere taşıyan portal ven ile bağırsakları, dalağı ve karaciğeri besleyen atardamarlardır.", ilginc: "Sindirimden gelen kan, vücudun geri kalanına karışmadan önce karaciğerden geçer; karaciğer zararlı maddeleri burada süzer.", ipucu: "Dengeli beslenmek ve alkolü sınırlamak karaciğeri ve portal dolaşımı korur." },
+    akcigerdamar: { ad: "🫁 Akciğer damarları", gorev: "Pulmoner arterler oksijeni azalmış kanı akciğerlere götürür, pulmoner venler oksijenlenmiş kanı kalbe geri getirir. Damarlar akciğer içinde ağaç gibi dallanır.", ilginc: "Pulmoner arter oksijensiz kan, pulmoner ven oksijenli kan taşır; vücutta atardamarın oksijensiz, toplardamarın oksijenli kan taşıdığı tek yer burasıdır.", ipucu: "Derin nefes ve tempolu yürüyüş akciğer dolaşımını destekler." },
+    kafatasi: { ad: "💀 Kafatası", gorev: "Beyni, gözleri ve kulak yapılarını koruyan, yüzün şeklini veren kemik yapıdır. 22 kemikten oluşur (8 kafa, 14 yüz kemiği).", ilginc: "Alt çene, kafatasının hareket edebilen tek büyük kemiğidir; diğerleri dikişlerle birbirine kaynaşmıştır.", ipucu: "Bisiklet, kayak gibi sporlarda kask kullanmak kafatasını korur." },
+    omurga: { ad: "🦴 Omurga", gorev: "Gövdeyi taşıyan, omuriliği koruyan ve hareketi sağlayan kemik sütundur: 7 boyun, 12 sırt, 5 bel omuru ile birbirine kaynaşmış sakrum ve kuyruk sokumu kemikleri.", ilginc: "Omurlar arasındaki disk yastıkları şok emici görev yapar; gün içinde boyunuz biraz kısalır, geceleyin yeniden uzar.", ipucu: "Dik oturmak, masa başında sık mola vermek ve sırt-karın kaslarını güçlendirmek omurgayı korur." },
+    kaburga: { ad: "🦴 Kaburgalar", gorev: "12 çift kaburga kalbi, akciğerleri ve üst karın organlarını korur; nefes alırken kafes genişleyip daralır.", ilginc: "İlk 7 çift kıkırdakla doğrudan göğüs kemiğine bağlanır; son 2 çift öne bağlanmayan 'yüzen' kaburgalardır.", ipucu: "Derin nefes egzersizleri kaburga kafesinin esnekliğini korur." },
+    gogus: { ad: "🦴 Göğüs kemiği", gorev: "Kaburgaların önde birleştiği, kalbi önden koruyan yassı kemiktir; manubriyum, gövde ve ksifoid olmak üzere üç bölümden oluşur.", ilginc: "Kemik iliği burada da kan hücresi üretir; gerektiğinde ilik örneği göğüs kemiğinden alınabilir.", ipucu: "İlk yardım (kalp masajı) eğitimi almak hayat kurtarabilir." },
+    omuz: { ad: "🦴 Köprücük ve kürek kemiği", gorev: "Köprücük kemiği kolu gövdeye bağlayan çıta gibi kemiktir; kürek kemiği sırtta kayarak omzun geniş hareket etmesini sağlar.", ilginc: "Köprücük kemiği kol ile gövde arasındaki tek kemikli bağlantıdır ve en sık kırılan kemiklerden biridir.", ipucu: "Çantayı iki omuza paylaştırmak ve omuz egzersizleri yapmak omuz sağlığını destekler." },
+    kol: { ad: "💪 Kol kemikleri", gorev: "Üst kolda humerus, önkolda radius ve ulna bulunur; dirsekte buluşarak kolun bükülmesini ve önkolun dönmesini sağlar.", ilginc: "Radius ve ulna birbiri çevresinde dönebildiği için avucunuzu yukarı ve aşağı çevirebilirsiniz.", ipucu: "Kalsiyum ve D vitaminiyle dengeli beslenmek ile ağırlık çalışması kemik yoğunluğunu korur." },
+    el: { ad: "✋ El kemikleri", gorev: "Bilekte 8 el bileği kemiği, avuçta 5 el tarağı kemiği ve parmaklarda 14 parmak kemiği olmak üzere bir elde 27 kemik bulunur.", ilginc: "İki elde toplam 54 kemik vardır; bu, vücuttaki kemiklerin yaklaşık dörtte biridir.", ipucu: "Uzun süre klavye ya da telefon kullanırken bileklerinizi dinlendirin ve sık sık esneme hareketleri yapın." },
+    pelvis: { ad: "🦴 Leğen kemiği", gorev: "Gövdeyi bacaklara bağlayan, mesane ve bağırsak gibi organları alttan taşıyıp koruyan halka biçimli kemik yapıdır.", ilginc: "Kadın ve erkek leğeni şekil olarak farklıdır; kadınlarda doğuma uygun olarak daha geniştir.", ipucu: "Güçlü karın ve kalça kasları leğeni ve beli destekler." },
+    uyluk: { ad: "🦴 Uyluk kemiği (femur)", gorev: "Vücudun en uzun ve en güçlü kemiğidir; kalça ile diz arasında uzanır ve vücut ağırlığını taşır.", ilginc: "Uzunluğu boyunuzun yaklaşık dörtte biri kadardır.", ipucu: "Kalsiyum, D vitamini ve düzenli yürüyüş kemik yoğunluğunu korur." }
+  };
+  var organBilgi = document.getElementById("organ-bilgi");
+  var organEls = document.querySelectorAll(".organ-svg .organ, .organ-svg .etiket");
+  function organSec(k) {
+    var o = organlar[k];
+    organEls.forEach(function (x) { x.classList.toggle("secili", x.dataset.organ === k); });
+    organBilgi.innerHTML = "<h3>" + o.ad + "</h3><p>" + o.gorev + "</p><div class='mini'><strong>İlginç bilgi:</strong> " + o.ilginc + "</div><div class='mini'><strong>Sağlık ipucu:</strong> " + o.ipucu + "</div>";
+  }
+  organEls.forEach(function (el) {
+    el.addEventListener("click", function () { organSec(el.dataset.organ); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); organSec(el.dataset.organ); }
+    });
+    el.addEventListener("mouseenter", function () {
+      organEls.forEach(function (x) { if (x.dataset.organ === el.dataset.organ) x.classList.add("vurgu"); });
+    });
+    el.addEventListener("mouseleave", function () {
+      organEls.forEach(function (x) { x.classList.remove("vurgu"); });
+    });
+  });
+
+
+  // ---------- Vücut kitle indeksi ----------
+  var vkiSiniflar = [
+    { max: 18.5, ad: "Zayıf", renk: "#4f8fcf", oneri: [
+      "Öğün atlamamaya çalışın; gün içine yayılmış 3 ana ve 1-2 ara öğün düzenli enerji sağlar.",
+      "Protein ve sağlıklı yağ kaynaklarını (yumurta, baklagil, kuruyemiş, zeytinyağı) menünüze ekleyin.",
+      "Hafif direnç egzersizleri (esnek bant, kendi vücut ağırlığınız) kas gelişimini destekler.",
+      "Kilonuzun neden düşük olduğunu anlamak için bir doktora ya da diyetisyene danışmanız iyi olur."] },
+    { max: 25, ad: "Normal kilolu", renk: "#3f9f78", oneri: [
+      "Dengenizi koruyun: çeşitli beslenin ve haftada en az 150 dakika orta tempolu hareket edin.",
+      "Düzenli uyku ve yeterli su tüketimi sağlığınızı destekler.",
+      "Yılda bir genel sağlık kontrolü yaptırmak iyi bir alışkanlıktır."] },
+    { max: 30, ad: "Fazla kilolu", renk: "#e0a030", oneri: [
+      "Küçük ve sürdürülebilir değişikliklerle başlayın: şekerli içecekleri azaltın, porsiyonları biraz küçültün.",
+      "Günde 30 dakika tempolu yürüyüş iyi bir başlangıçtır.",
+      "Ani kilo kaybettiren yöntemlerden uzak durun; yavaş ve kalıcı değişim daha sağlıklıdır.",
+      "Düzenli uyku ve stres yönetimi de kilo dengesini etkiler."] },
+    { max: 1000, ad: "Obezite", renk: "#d9603b", oneri: [
+      "Bir doktor ya da diyetisyenle kişisel bir plan yapmak en güvenli yoldur.",
+      "Günlük kısa yürüyüşlerle başlayıp süreyi yavaş yavaş artırabilirsiniz.",
+      "Şekerli içecekleri ve işlenmiş gıdaları azaltmak iyi bir ilk adımdır.",
+      "Tansiyon, şeker ve kolesterol değerlerinizi kontrol ettirmeniz önerilir."] }
+  ];
+  function vkiYaz(h) { document.getElementById("vki-sonuc").innerHTML = h; }
+  var vkiKiloKutu = document.getElementById("vki-kilo");
+  var vkiKayitli = oku("su-kilo");
+  if (vkiKayitli && !vkiKiloKutu.value) vkiKiloKutu.value = vkiKayitli;
+  document.getElementById("vki-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var boy = parseFloat(document.getElementById("vki-boy").value);
+    var kilo = parseFloat(vkiKiloKutu.value);
+    var yas = parseInt(document.getElementById("vki-yas").value, 10);
+    if (!(boy >= 100 && boy <= 250) || !(kilo >= 20 && kilo <= 300) || !(yas >= 1 && yas <= 120)) {
+      vkiYaz("<div class='vki-uyari-kutu'>Lütfen boyu (100-250 cm), kiloyu (20-300 kg) ve yaşı doğru girin.</div>");
+      return;
+    }
+    if (yas < 18) {
+      vkiYaz("<div class='vki-uyari-kutu'><strong>Bu araç yetişkinler (18 yaş ve üzeri) içindir.</strong> Çocuklarda ve ergenlerde vücut kitle indeksi yaşa ve cinsiyete göre özel eğrilerle değerlendirilir. Doğru yorum için bir doktora ya da okul hemşiresine danışın.</div>");
+      return;
+    }
+    var m = boy / 100, vki = kilo / (m * m), vkiYuvarla = Math.round(vki * 10) / 10;
+    var sinif = vkiSiniflar.find(function (s) { return vki < s.max; });
+    var alt = Math.round(18.5 * m * m), ust = Math.round(24.9 * m * m);
+    var fark = "";
+    if (vki >= 25) fark = "Boyunuza göre sağlıklı aralığın üst sınırı yaklaşık <strong>" + ust + " kg</strong>. Şu an bu sınırın yaklaşık <strong>" + Math.round(kilo - ust) + " kg</strong> üstündesiniz. Hedefinize ani değil, yavaş ve düzenli adımlarla yaklaşmak en sağlıklısıdır.";
+    else if (vki < 18.5) fark = "Boyunuza göre sağlıklı aralığın alt sınırı yaklaşık <strong>" + alt + " kg</strong>. Şu an bu sınırın yaklaşık <strong>" + Math.round(alt - kilo) + " kg</strong> altındasınız.";
+    else fark = "Kilonuz boyunuza göre sağlıklı aralıkta. Bu aralık yaklaşık <strong>" + alt + "-" + ust + " kg</strong>.";
+    // ölçek: 14 ile 40 arası
+    var konum = Math.max(0, Math.min(100, (vki - 14) / 26 * 100));
+    var h = "<div class='vki-ust'><div class='vki-deger'>" + vkiYuvarla.toFixed(1).replace(".", ",") + "</div><span class='vki-etiket' style='background:" + sinif.renk + "'>" + sinif.ad + "</span></div>" +
+      "<div class='vki-olcek-kap'><div class='vki-olcek'><span style='width:17.3%;background:#4f8fcf'></span><span style='width:25%;background:#3f9f78'></span><span style='width:19.2%;background:#e0a030'></span><span style='width:38.5%;background:#d9603b'></span></div><div class='vki-isaret' style='left:" + konum + "%'></div></div>" +
+      "<div class='vki-olcek-yazi'><span style='width:17.3%'>Zayıf</span><span style='width:25%'>Normal</span><span style='width:19.2%'>Fazla kilolu</span><span style='width:38.5%'>Obezite</span></div>" +
+      "<div class='vki-kutu'><h3>Boyunuza göre sağlıklı aralık</h3><p style='margin:0'>" + fark + "</p></div>" +
+      "<div class='vki-kutu'><h3>Size genel öneriler</h3><ul>" + sinif.oneri.map(function (o) { return "<li>" + o + "</li>"; }).join("") + "</ul></div>";
+    if (yas >= 65) h += "<p class='vki-not'>65 yaş ve üzerinde ideal VKİ aralığı biraz farklı olabilir; kendi doktorunuzla değerlendirin.</p>";
+    h += "<p class='vki-not'>VKİ, kas kütlesini, kemik yapısını, yaşı ve vücut yağ dağılımını hesaba katmaz; sporcularda ve hamilelikte yanıltıcı olabilir. Bu sonuç bir teşhis değil, genel bir bilgilendirmedir. Sağlığınızla ilgili karar vermeden önce bir doktora ya da diyetisyene danışın.</p>";
+    vkiYaz(h);
+  });
+
+  // ---------- Menüden gelen #sekme adresi ilgili sekmeyi açsın ----------
+  function adresSekmesi() {
+    var ad = location.hash.replace("#", "");
+    var b = ad ? document.querySelector('.arac-sekme[data-sekme="' + ad + '"]') : null;
+    if (b) { b.click(); document.querySelector(".arac-sekmeler").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  adresSekmesi();
+  window.addEventListener("hashchange", adresSekmesi);
+</script>
+<script is:inline type="module">
+  // ---------- 3B vücut haritası (three.js) ----------
+  var THREE_ADRESLERI = [
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "https://unpkg.com/three@0.160.0/build/three.module.js"
+  ];
+  var v3dBasladi = false;
+  var v3dDurum = document.getElementById("v3d-durum");
+
+  async function threeYukle() {
+    for (var i = 0; i < THREE_ADRESLERI.length; i++) {
+      try { return await import(THREE_ADRESLERI[i]); } catch (e) {}
+    }
+    throw new Error("three yüklenemedi");
+  }
+
+  function v3dBaslat() {
+    if (v3dBasladi) return;
+    v3dBasladi = true;
+    threeYukle().then(v3dKur).catch(function (e) {
+      console.error(e);
+      v3dDurum.style.display = "block";
+      v3dDurum.textContent = "3B görünüm yüklenemedi. İnternet bağlantınızı kontrol edin ya da \"İç Organlar\" sekmesini kullanın.";
+    });
+  }
+
+  function v3dKur(THREE) {
+    var V3 = THREE.Vector3;
+    var cerceve = document.getElementById("v3d");
+    var canvas = document.getElementById("v3d-canvas");
+    var ipucuEl = document.getElementById("v3d-ipucu");
+    var bilgiEl = document.getElementById("v3d-bilgi");
+    var chipKutu = document.getElementById("v3d-chipler");
+    var sifirlaBtn = document.getElementById("v3d-sifirla");
+    var bilgiVarsayilan = bilgiEl.innerHTML;
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(35, 1, 0.01, 20);
+    scene.add(new THREE.HemisphereLight(0xe8fff6, 0x203530, 0.85));
+    var isik1 = new THREE.DirectionalLight(0xffffff, 2.2); isik1.position.set(0.7, 1.9, 1.6); scene.add(isik1);
+    var isik2 = new THREE.DirectionalLight(0x9fe0c8, 1.1); isik2.position.set(-1.2, 1.2, -1.0); scene.add(isik2);
+    var isik3 = new THREE.DirectionalLight(0xffffff, 0.9); isik3.position.set(-0.8, 0.9, 1.4); scene.add(isik3);
+
+    // yumuşak stüdyo yansıması: organlara ıslak doku parlaklığı verir
+    try {
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      var envSahne = new THREE.Scene();
+      envSahne.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x1c3a33, side: THREE.BackSide })));
+      [[0, 4.6, 2, 5, 0.2, 3, 3], [-4.6, 1, 1.5, 0.2, 4, 3, 2], [4.6, 0.5, 2, 0.2, 3, 3, 1.5], [0, 1, 4.6, 5, 3, 0.2, 2.5]].forEach(function (a) {
+        var k = new THREE.Mesh(new THREE.BoxGeometry(a[3], a[4], a[5]), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1).multiplyScalar(a[6]) }));
+        k.position.set(a[0], a[1], a[2]); envSahne.add(k);
+      });
+      scene.environment = pmrem.fromScene(envSahne, 0.04).texture;
+    } catch (e) { console.warn("env yok", e); }
+
+    var dunya = new THREE.Group();
+    scene.add(dunya);
+
+    // ----- yardımcılar -----
+    // --- gürültü (organ yüzeyi için) ---
+    function hash3(x, y, z) { var h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); }
+    function noise3(x, y, z) {
+      var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+      function h(a, b, c) { return hash3(xi + a, yi + b, zi + c); }
+      var x00 = h(0, 0, 0) * (1 - u) + h(1, 0, 0) * u, x10 = h(0, 1, 0) * (1 - u) + h(1, 1, 0) * u;
+      var x01 = h(0, 0, 1) * (1 - u) + h(1, 0, 1) * u, x11 = h(0, 1, 1) * (1 - u) + h(1, 1, 1) * u;
+      var y0 = x00 * (1 - v) + x10 * v, y1 = x01 * (1 - v) + x11 * v;
+      return y0 * (1 - w) + y1 * w;
+    }
+    function fbm(x, y, z, o) {
+      var a = 0.5, f = 1, s = 0;
+      for (var i = 0; i < o; i++) { s += a * noise3(x * f, y * f, z * f); f *= 2; a *= 0.5; }
+      return s;
+    }
+    function gauss(x) { return Math.exp(-x * x); }
+    // aynı konumdaki köşelerin normallerini birleştirir (UV dikişi görünmesin)
+    function dikisGider(g) {
+      var p = g.attributes.position, n = g.attributes.normal, map = {}, i;
+      for (i = 0; i < p.count; i++) {
+        var k = Math.round(p.getX(i) * 1e5) + "_" + Math.round(p.getY(i) * 1e5) + "_" + Math.round(p.getZ(i) * 1e5);
+        (map[k] = map[k] || []).push(i);
+      }
+      Object.keys(map).forEach(function (key) {
+        var a = map[key]; if (a.length < 2) return;
+        var x = 0, y = 0, z = 0;
+        a.forEach(function (j) { x += n.getX(j); y += n.getY(j); z += n.getZ(j); });
+        var l = Math.sqrt(x * x + y * y + z * z) || 1;
+        a.forEach(function (j) { n.setXYZ(j, x / l, y / l, z / l); });
+      });
+      n.needsUpdate = true;
+      return g;
+    }
+    function deform(g, fn) {
+      var p = g.attributes.position, v = new V3();
+      for (var i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); fn(v); p.setXYZ(i, v.x, v.y, v.z); }
+      g.computeVertexNormals();
+      return dikisGider(g);
+    }
+    // köşe renklerine ince leke ekler (doku gerçekçiliği)
+    function lekele(g, hex, genlik, frek) {
+      var p = g.attributes.position, c = new THREE.Color(hex), arr = new Float32Array(p.count * 3);
+      for (var i = 0; i < p.count; i++) {
+        var n = fbm(p.getX(i) * frek, p.getY(i) * frek, p.getZ(i) * frek, 3) - 0.5;
+        var k = 1 + genlik * n * 2;
+        arr[i * 3] = Math.min(1, c.r * k); arr[i * 3 + 1] = Math.min(1, c.g * (1 + genlik * n * 1.4)); arr[i * 3 + 2] = Math.min(1, c.b * (1 + genlik * n * 1.2));
+      }
+      g.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+      return g;
+    }
+    // yüzey kabartma dokusu (ıslak, doku dolu organ yüzeyi)
+    function bumpYap(boy, frek, oktav) {
+      var c = document.createElement("canvas"); c.width = c.height = boy;
+      var ctx = c.getContext("2d"), im = ctx.createImageData(boy, boy);
+      for (var y = 0; y < boy; y++) for (var x = 0; x < boy; x++) {
+        var d = Math.max(0, Math.min(1, (fbm(x / boy * frek, y / boy * frek, 3.7, oktav) - 0.15) * 1.7));
+        var b = Math.round(d * 255), i = (y * boy + x) * 4;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = b; im.data[i + 3] = 255;
+      }
+      ctx.putImageData(im, 0, 0);
+      var t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(2, 2); t.anisotropy = 4;
+      return t;
+    }
+    var dokuInce = bumpYap(256, 14, 4);
+    var dokuKaba = bumpYap(256, 5, 4);
+    function malzeme(hex, ek) {
+      var m = new THREE.MeshPhysicalMaterial(Object.assign({
+        color: hex, roughness: 0.42, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.28,
+        transparent: true, opacity: 1, emissive: new THREE.Color(hex), emissiveIntensity: 0,
+        bumpMap: dokuInce, bumpScale: 0.9, envMapIntensity: 0.35
+      }, ek || {}));
+      return m;
+    }
+    function tup(noktalar, r, mat, seg) {
+      var curve = new THREE.CatmullRomCurve3(noktalar.map(function (p) { return new V3(p[0], p[1], p[2]); }));
+      var grup = new THREE.Group();
+      grup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, seg || 48, r, 14, false), mat));
+      [curve.getPoint(0), curve.getPoint(1)].forEach(function (p) {
+        var k = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat); k.position.copy(p); grup.add(k);
+      });
+      return grup;
+    }
+    function elips(rx, ry, rz, mat, x, y, z) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), mat);
+      m.scale.set(rx, ry, rz); m.position.set(x, y, z); return m;
+    }
+
+    // ----- cam gibi vücut kabuğu -----
+    var kabukVert = "varying vec3 vN; varying vec3 vV; varying float vY;" +
+      "void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);" +
+      "vY = (modelMatrix * vec4(position,1.0)).y; gl_Position = projectionMatrix * mv; }";
+    var kabukMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, depthFunc: THREE.LessEqualDepth,
+      uniforms: { renk: { value: new V3(0.60, 0.92, 0.80) } },
+      vertexShader: kabukVert,
+      fragmentShader: "uniform vec3 renk; varying vec3 vN; varying vec3 vV; varying float vY;" +
+        "void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); f = pow(f, 2.2);" +
+        "float a = (0.06 + 0.62 * f) * smoothstep(0.52, 0.84, vY); gl_FragColor = vec4(renk, a); }"
+    });
+    // ön geçiş: yalnızca en yakın yüzeyin derinliği yazılır, böylece parçalar üst üste binip lekelenmez
+    var kabukOnMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: true, colorWrite: false, side: THREE.DoubleSide,
+      vertexShader: kabukVert, fragmentShader: "void main(){ gl_FragColor = vec4(0.0); }"
+    });
+    var kabuk = new THREE.Group();
+    function kabukParca(geo, kur) {
+      var on = new THREE.Mesh(geo, kabukOnMat); kur(on); on.renderOrder = 9; kabuk.add(on);
+      var m = new THREE.Mesh(geo, kabukMat); kur(m); m.renderOrder = 10; kabuk.add(m);
+    }
+    function kabukEkle(geo, x, y, z, sx, sy, sz) {
+      kabukParca(geo, function (m) { m.position.set(x, y, z); if (sx) m.scale.set(sx, sy, sz); });
+    }
+    function kapsul(a, b, r) {
+      var d = new V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      var len = d.length();
+      var geo = new THREE.CapsuleGeometry(r, Math.max(0.001, len - 2 * r), 10, 20);
+      var q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.clone().normalize());
+      kabukParca(geo, function (m) { m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); m.quaternion.copy(q); });
+    }
+    function inceltilmis(noktalar, yaricaplar, seg) {
+      var curve = new THREE.CatmullRomCurve3(noktalar.map(function (q) { return new V3(q[0], q[1], q[2]); }));
+      var g = new THREE.TubeGeometry(curve, seg, 1, 18, false);
+      var p = g.attributes.position, v = new V3(), halka = 19;
+      for (var i = 0; i <= seg; i++) {
+        var u = i / seg, c = curve.getPointAt(u), t = u * (yaricaplar.length - 1), k = Math.min(yaricaplar.length - 2, Math.floor(t));
+        var r = yaricaplar[k] + (yaricaplar[k + 1] - yaricaplar[k]) * (t - k);
+        for (var j = 0; j < halka; j++) {
+          var idx = i * halka + j; v.fromBufferAttribute(p, idx);
+          p.setXYZ(idx, c.x + (v.x - c.x) * r, c.y + (v.y - c.y) * r, c.z + (v.z - c.z) * r);
+        }
+      }
+      g.computeVertexNormals();
+      return dikisGider(g);
+    }
+    // gövde
+    var profil = [[0.001, 0.79], [0.10, 0.795], [0.14, 0.82], [0.155, 0.88], [0.150, 0.96], [0.140, 1.04], [0.145, 1.12],
+      [0.158, 1.22], [0.168, 1.32], [0.172, 1.40], [0.150, 1.45], [0.090, 1.485], [0.052, 1.50]]
+      .map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+    kabukEkle(new THREE.LatheGeometry(profil, 56), 0, 0, 0, 1.08, 1, 0.64);
+    kabukEkle(new THREE.CylinderGeometry(0.048, 0.056, 0.12, 24, 1, true), 0, 1.545, 0);
+    // baş
+    kabukEkle(new THREE.SphereGeometry(1, 48, 36), 0, 1.668, 0.004, 0.088, 0.112, 0.100);
+    kabukEkle(new THREE.SphereGeometry(1, 32, 24), 0, 1.607, 0.02, 0.066, 0.058, 0.076);
+    kabukEkle(new THREE.SphereGeometry(1, 16, 12), 0, 1.652, 0.098, 0.012, 0.022, 0.02);
+    [-1, 1].forEach(function (s) {
+      kabukEkle(new THREE.SphereGeometry(1, 16, 12), s * 0.089, 1.66, 0.0, 0.01, 0.026, 0.018);
+      // kol (omuzdan ele tek parça) ve uyluk
+      kabukParca(inceltilmis([[s * 0.165, 1.425, 0], [s * 0.205, 1.345, 0.004], [s * 0.226, 1.19, 0.01], [s * 0.236, 1.05, 0.026],
+        [s * 0.241, 0.95, 0.036], [s * 0.246, 0.88, 0.042], [s * 0.249, 0.835, 0.044], [s * 0.25, 0.80, 0.045]], [0.062, 0.050, 0.043, 0.036, 0.031, 0.036, 0.026, 0.0005], 180), function () {});
+      kabukParca(inceltilmis([[s * 0.07, 0.92, 0], [s * 0.082, 0.66, 0.008], [s * 0.088, 0.42, 0.012]], [0.085, 0.074, 0.062], 40), function () {});
+    });
+    dunya.add(kabuk);
+
+    // ----- organlar -----
+    var organlar3 = {};     // anahtar -> { grup, malz[], odakKutu, merkez }
+    var secimListesi = [];  // ışın için tüm meshler
+    function organKaydet(anahtar, ogeler, odakOgeler, katman) {
+      var g = new THREE.Group();
+      ogeler.forEach(function (o) { g.add(o); });
+      var malz = [];
+      g.traverse(function (n) {
+        if (n.isMesh) { n.userData.anahtar = anahtar; n.userData.katman = katman || "organ"; secimListesi.push(n); if (malz.indexOf(n.material) < 0) malz.push(n.material); }
+      });
+      dunya.add(g);
+      g.updateMatrixWorld(true);
+      var kutu = new THREE.Box3();
+      (odakOgeler || [g]).forEach(function (o) { kutu.expandByObject(o); });
+      organlar3[anahtar] = { grup: g, malz: malz, odakKutu: kutu, merkez: kutu.getCenter(new V3()), katman: katman || "organ" };
+      return g;
+    }
+    // yüzeye ince doku kabartısı (normal boyunca gürültü)
+    function kabart(g, frek, gen) {
+      var p = g.attributes.position, nr = g.attributes.normal;
+      for (var i = 0; i < p.count; i++) {
+        var d = (fbm(p.getX(i) * frek, p.getY(i) * frek, p.getZ(i) * frek, 2) - 0.3) * gen;
+        p.setXYZ(i, p.getX(i) + nr.getX(i) * d, p.getY(i) + nr.getY(i) * d, p.getZ(i) + nr.getZ(i) * d);
+      }
+      g.computeVertexNormals();
+      return dikisGider(g);
+    }
+    function vm(hex, ek) { // köşe rengi kullanan malzeme
+      return malzeme(0xffffff, Object.assign({ vertexColors: true, emissive: new THREE.Color(hex) }, ek || {}));
+    }
+
+    // beyin (kıvrımlı yüzey, uzunlamasına yarık, şakak lobları)
+    (function () {
+      var g = new THREE.SphereGeometry(1, 160, 120), kol = [];
+      deform(g, function (v) {
+        var dx = v.x, dy = v.y, dz = v.z;
+        if (v.y < -0.25) v.y = -0.25 + (v.y + 0.25) * 0.55;
+        v.x *= 1 + 0.14 * gauss((v.y + 0.35) / 0.35);
+        // kıvrık oluklar: iki gürültü alanının ortalama seviyesindeki eş-yükselti çizgileri
+        var n1 = fbm(dx * 3.3 + 7, dy * 3.3, dz * 3.3, 3), n2 = fbm(dx * 6.6 + 11, dy * 6.6 + 3, dz * 6.6, 2);
+        var o1 = 1 - Math.min(1, Math.abs(n1 - 0.44) / 0.05), o2 = 1 - Math.min(1, Math.abs(n2 - 0.33) / 0.04);
+        var oluk = Math.max(o1 * o1, 0.65 * o2 * o2);
+        v.multiplyScalar(1 - 0.10 * oluk);
+        var yar = gauss(dx / 0.05) * Math.max(0, Math.min(1, dy + 0.25));
+        v.multiplyScalar(1 - 0.14 * yar);
+        kol.push(Math.min(1, oluk + yar));
+      });
+      var cp = g.attributes.position, c0 = new THREE.Color(0xdc9aa6), arr = new Float32Array(cp.count * 3);
+      for (var i = 0; i < cp.count; i++) { var k = 1 - 0.55 * kol[i]; arr[i * 3] = c0.r * k; arr[i * 3 + 1] = c0.g * k * 0.92; arr[i * 3 + 2] = c0.b * k * 0.95; }
+      g.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+      var beyin = new THREE.Mesh(g, vm(0xdc9aa6, { roughness: 0.5, clearcoat: 0.6, bumpMap: dokuKaba, bumpScale: 0.35 }));
+      beyin.scale.set(0.066, 0.054, 0.077); beyin.position.set(0, 1.688, -0.004);
+
+      var gc = new THREE.SphereGeometry(1, 64, 48);
+      deform(gc, function (v) { v.multiplyScalar(1 - 0.06 * (0.5 + 0.5 * Math.sin(v.y * 34))); });
+      var cb = new THREE.Mesh(gc, malzeme(0xb9778a, { roughness: 0.55 }));
+      cb.scale.set(0.04, 0.022, 0.03); cb.position.set(0, 1.645, -0.055);
+      var govde = tup([[0, 1.64, -0.03], [0, 1.60, -0.026], [0, 1.57, -0.02]], 0.010, malzeme(0xd49aa8));
+      organKaydet("beyin", [beyin, cb, govde]);
+    })();
+
+    // nefes borusu (kıkırdak halkalı) + bronşlar
+    (function () {
+      var m = malzeme(0xbcd3e3, { roughness: 0.55, clearcoat: 0.3 });
+      var hm = malzeme(0xe4eef5, { roughness: 0.45, clearcoat: 0.5 });
+      var ogeler = [
+        tup([[0, 1.565, 0.012], [0, 1.50, 0.012], [0, 1.41, 0.006]], 0.0102, m, 32),
+        tup([[0, 1.41, 0.006], [-0.03, 1.375, 0.005], [-0.062, 1.34, 0.0]], 0.0075, m, 16),
+        tup([[0, 1.41, 0.006], [0.03, 1.375, 0.005], [0.062, 1.34, 0.0]], 0.0075, m, 16)
+      ];
+      for (var i = 0; i < 15; i++) {
+        var y = 1.556 - i * 0.0098;
+        var z = y > 1.50 ? 0.012 : 0.012 - 0.006 * (1.50 - y) / 0.09;
+        var h = new THREE.Mesh(new THREE.TorusGeometry(0.0108, 0.0019, 10, 28), hm);
+        h.rotation.x = Math.PI / 2; h.position.set(0, y, z); h.scale.set(1, 1, 0.9);
+        ogeler.push(h);
+      }
+      organKaydet("nefesborusu", ogeler);
+    })();
+
+    // yemek borusu
+    organKaydet("yemekborusu", [tup([[0.002, 1.545, -0.012], [0.002, 1.45, -0.03], [0.010, 1.30, -0.037], [0.034, 1.17, -0.015], [0.072, 1.134, 0.014]], 0.0095, malzeme(0xd98f80, { roughness: 0.55, bumpMap: dokuKaba }), 60)]);
+
+    // akciğerler (loblu, fissürlü, diyafram çukurlu, kalp çukuru)
+    (function () {
+      function lobGeo(sol) {
+        var g = new THREE.SphereGeometry(1, 128, 96);
+        deform(g, function (v) {
+          var dx = v.x, dy = v.y, dz = v.z;
+          var x = v.x, y = v.y, z = v.z, t = (y + 1) / 2;
+          var tp = 1 - 0.38 * Math.pow(t, 2.2); x *= tp; z *= tp;
+          if (x > 0.25) x = 0.25 + (x - 0.25) * 0.38;
+          x -= (sol ? 0.62 : 0.28) * Math.max(0, x) * gauss((y + 0.1) / 0.5) * gauss((z - 0.15) / 0.8);
+          if (y < -0.35) y += 0.34 * (1 - Math.min(1, x * x + z * z)) * Math.min(1, (-0.35 - y) / 0.4);
+          var n = fbm(dx * 5 + 3, dy * 5, dz * 5, 3);
+          var f = 1 + 0.03 * (n - 0.5) * 2;
+          var gr = 0.07 * gauss((y + 0.9 * z + 0.08) / 0.045);
+          if (!sol) gr += 0.06 * gauss((y - 0.24) / 0.04) * Math.max(0, Math.min(1, z / 0.3));
+          v.set(x, y, z).multiplyScalar((1 - gr) * f);
+        });
+        lekele(g, 0xc98880, 0.16, 3);
+        return g;
+      }
+      var m = vm(0xd98a84, { roughness: 0.55, clearcoat: 0.3, bumpMap: dokuKaba, bumpScale: 1.0 });
+      var sag = new THREE.Mesh(lobGeo(false), m); sag.scale.set(0.066, 0.128, 0.060); sag.position.set(-0.084, 1.305, -0.004); sag.rotation.z = 0.05;
+      var sol = new THREE.Mesh(lobGeo(true), m); sol.scale.set(-0.060, 0.120, 0.057); sol.position.set(0.084, 1.30, -0.004); sol.rotation.z = -0.05;
+      organKaydet("akciger", [sag, sol]);
+    })();
+
+    // kalp (iki karıncık, iki kulakçık, kulakçık uzantıları, koroner damarlar, aort kavsi, akciğer atardamarı, ana toplardamarlar)
+    (function () {
+      var kok = new THREE.Group(); dunya.add(kok);
+      var kalpG = new THREE.Group();
+      kalpG.position.set(0.030, 1.262, 0.026);
+      kalpG.rotation.set(-0.22, 0, 0.5);
+      kok.add(kalpG);
+
+      function kons(v, a, e) { var t = (v.y + 1) / 2, k = a + (1 - a) * Math.pow(t, e); v.x *= k; v.z *= k; }
+      var kasM = vm(0xa8222c, { roughness: 0.42, clearcoat: 0.6, bumpMap: dokuKaba, bumpScale: 0.5 });
+      var atM = malzeme(0x7e2a3c, { roughness: 0.46, clearcoat: 0.5, bumpMap: dokuKaba, bumpScale: 0.9 });
+      var yagM = malzeme(0xd6b45e, { roughness: 0.8, clearcoat: 0.12, bumpMap: dokuKaba, bumpScale: 1.8 });
+      var koroM = malzeme(0xa31f22, { roughness: 0.35, clearcoat: 0.8 });
+      var arterM = malzeme(0xb8302d, { roughness: 0.38, clearcoat: 0.7 });
+      var venM = malzeme(0x3f5fa6, { roughness: 0.42, clearcoat: 0.6 });
+      var pvM = malzeme(0xc4403e, { roughness: 0.42, clearcoat: 0.6 });
+
+      // sol karıncık (kalbin ucunu o oluşturur)
+      var gl = new THREE.SphereGeometry(1, 112, 80);
+      deform(gl, function (v) { kons(v, 0.30, 0.65); if (v.z < 0) v.z *= 0.8; });
+      lekele(gl, 0x9c1f2a, 0.10, 5);
+      var lv = new THREE.Mesh(gl, kasM); lv.scale.set(0.036, 0.058, 0.034); lv.position.set(0.010, -0.004, -0.004);
+      // sağ karıncık (ön-sağ, hilal biçimli)
+      var gr = new THREE.SphereGeometry(1, 96, 72);
+      deform(gr, function (v) { kons(v, 0.35, 0.6); });
+      lekele(gr, 0xa62a33, 0.10, 5);
+      var rv = new THREE.Mesh(gr, kasM); rv.scale.set(0.032, 0.048, 0.024); rv.position.set(-0.022, 0.002, 0.016); rv.rotation.z = 0.06;
+      // sağ ve sol kulakçık
+      function atGeo() { var g = new THREE.SphereGeometry(1, 64, 48); deform(g, function (v) { v.multiplyScalar(1 + 0.07 * (fbm(v.x * 2 + 5, v.y * 2, v.z * 2, 2) - 0.4)); }); return g; }
+      var ra = new THREE.Mesh(atGeo(), atM); ra.scale.set(0.022, 0.028, 0.022); ra.position.set(-0.034, 0.050, -0.010);
+      var la = new THREE.Mesh(atGeo(), atM); la.scale.set(0.032, 0.018, 0.016); la.position.set(0.010, 0.052, -0.030);
+      // kulakçık uzantıları (kulakçık kulağı)
+      function aurGeo() { var g = new THREE.SphereGeometry(1, 40, 30); deform(g, function (v) { v.multiplyScalar(1 - 0.07 * (0.5 + 0.5 * Math.sin(Math.atan2(v.y, v.x) * 9))); if (v.x > 0.3) { v.y *= 1 - 0.5 * v.x; } }); return g; }
+      var raa = new THREE.Mesh(aurGeo(), atM); raa.scale.set(0.017, 0.015, 0.008); raa.position.set(-0.016, 0.066, 0.022); raa.rotation.z = 0.6;
+      var laa = new THREE.Mesh(aurGeo(), atM); laa.scale.set(0.015, 0.014, 0.008); laa.position.set(0.034, 0.058, 0.018); laa.rotation.z = -0.9;
+      [lv, rv, ra, la, raa, laa].forEach(function (m) { kalpG.add(m); });
+
+      // koroner damarlar ve yağ dokusu: noktalar kalp yüzeyine ışınla yapıştırılır
+      kok.updateMatrixWorld(true);
+      var ray2 = new THREE.Raycaster(), hedefler = [lv, rv, ra, la];
+      function yapistir(p, dis) {
+        var pl = new V3(p[0], p[1], p[2]), yon = pl.clone().normalize();
+        var o = kalpG.localToWorld(pl.clone().add(yon.clone().multiplyScalar(0.2)));
+        var d = kalpG.localToWorld(new V3(0, 0, 0)).sub(o).normalize();
+        ray2.set(o, d);
+        var h = ray2.intersectObjects(hedefler, false)[0];
+        var q = h ? kalpG.worldToLocal(h.point.clone()) : pl.clone();
+        return q.add(yon.multiplyScalar(dis)).toArray();
+      }
+      function koro(noktalar, yagR, arR) {
+        var yl = noktalar.map(function (p) { return yapistir(p, 0.0006); });
+        var al = noktalar.map(function (p) { return yapistir(p, 0.0021); });
+        if (yagR) kalpG.add(tup(yl, yagR, yagM, 48));
+        kalpG.add(tup(al, arR, koroM, 48));
+      }
+      koro([[0.004, 0.052, 0.028], [0.002, 0.030, 0.030], [0.000, 0.005, 0.028], [0.004, -0.020, 0.024], [0.012, -0.045, 0.016], [0.016, -0.058, 0.008]], 0.0036, 0.0019); // sol ön inen
+      koro([[-0.010, 0.056, 0.024], [-0.030, 0.047, 0.018], [-0.044, 0.032, 0.010], [-0.047, 0.012, 0.000], [-0.040, -0.008, -0.012]], 0.0046, 0.0021);               // sağ koroner
+      koro([[0.014, 0.054, 0.020], [0.034, 0.050, 0.014], [0.046, 0.036, 0.000], [0.048, 0.016, -0.012], [0.040, -0.004, -0.026]], 0.0040, 0.0019);                  // sirkumfleks
+
+      // büyük damarlar (dünya koordinatları)
+      var ogeler = [kalpG];
+      ogeler.push(tup([[0.002, 1.300, 0.018], [-0.002, 1.335, 0.024], [-0.006, 1.360, 0.020], [0.004, 1.378, 0.006], [0.022, 1.372, -0.010], [0.036, 1.350, -0.022], [0.038, 1.316, -0.030], [0.037, 1.272, -0.036]], 0.0105, arterM, 80)); // aort
+      ogeler.push(tup([[-0.004, 1.372, 0.010], [-0.012, 1.392, 0.008], [-0.026, 1.404, 0.006]], 0.0045, arterM, 16));       // brakiyosefalik
+      ogeler.push(tup([[0.008, 1.376, 0.002], [0.010, 1.400, 0.000], [0.012, 1.424, -0.002]], 0.0034, arterM, 16));         // sol karotis
+      ogeler.push(tup([[0.020, 1.374, -0.008], [0.030, 1.388, -0.010], [0.036, 1.398, -0.006]], 0.0038, arterM, 16));       // sol subklavyen
+      ogeler.push(tup([[0.014, 1.304, 0.034], [0.016, 1.326, 0.034], [0.018, 1.344, 0.024], [0.012, 1.350, 0.008]], 0.0100, venM, 40)); // pulmoner gövde
+      ogeler.push(tup([[0.012, 1.350, 0.008], [-0.012, 1.346, 0.000], [-0.045, 1.338, -0.004], [-0.062, 1.326, -0.004]], 0.0064, venM, 30)); // sağ pulmoner arter
+      ogeler.push(tup([[0.012, 1.350, 0.008], [0.036, 1.344, 0.002], [0.058, 1.336, -0.004], [0.068, 1.326, -0.006]], 0.0064, venM, 30));   // sol pulmoner arter
+      ogeler.push(tup([[-0.030, 1.306, 0.004], [-0.030, 1.352, 0.002], [-0.028, 1.396, 0.000]], 0.0085, venM, 30));          // üst vena kava
+      ogeler.push(tup([[-0.024, 1.264, 0.002], [-0.026, 1.240, 0.000], [-0.028, 1.210, 0.002]], 0.0088, venM, 20));          // alt vena kava
+      [[0.028, 1.318, -0.014, 0.052, 1.322, -0.012], [0.028, 1.290, -0.016, 0.050, 1.288, -0.014],
+       [0.000, 1.318, -0.018, -0.030, 1.324, -0.014], [0.000, 1.292, -0.018, -0.030, 1.290, -0.012]].forEach(function (a) {
+        ogeler.push(tup([[a[0], a[1], a[2]], [(a[0] + a[3]) / 2, (a[1] + a[4]) / 2 + 0.002, (a[2] + a[5]) / 2], [a[3], a[4], a[5]]], 0.0048, pvM, 12)); // pulmoner venler
+      });
+      organKaydet("kalp", ogeler, [kalpG]);
+      organlar3.kalp.nabiz = true;
+    })();
+
+    // karaciğer (büyük sağ lob, küçük sol lob, falsiform oluk, safra kesesi çukuru)
+    (function () {
+      var g = new THREE.SphereGeometry(1, 128, 96);
+      deform(g, function (v) {
+        var dx = v.x, dy = v.y, dz = v.z;
+        var x = v.x, y = v.y, z = v.z;
+        var w = Math.max(0, x - 0.1) / 0.9;
+        y *= 1 - 0.68 * w; z *= 1 - 0.38 * w;
+        if (y < 0) y *= 0.62;
+        if (y < -0.2) y += 0.20 * (1 - Math.min(1, x * x * 0.6 + z * z)) * Math.min(1, (-0.2 - y) / 0.4);
+        var k = 1 - 0.10 * gauss((x - 0.32) / 0.06) * Math.max(0, Math.min(1, (z + 0.1) / 0.5));
+        k *= 1 - 0.10 * gauss((x + 0.4) / 0.18) * gauss((z - 0.5) / 0.3) * Math.max(0, Math.min(1, (-y - 0.2) / 0.3));
+        k *= 1 + 0.025 * (fbm(dx * 4 + 1, dy * 4, dz * 4, 2) - 0.4);
+        v.set(x, y, z).multiplyScalar(k);
+      });
+      lekele(g, 0x7d2e25, 0.10, 6);
+      var l = new THREE.Mesh(g, vm(0x8f372c, { roughness: 0.36, clearcoat: 0.9, bumpScale: 0.7 }));
+      l.scale.set(0.112, 0.058, 0.068); l.position.set(-0.050, 1.120, 0.020); l.rotation.z = 0.12;
+      organKaydet("karaciger", [l]);
+    })();
+
+    // safra kesesi (armut biçimli) + kistik kanal
+    (function () {
+      var g = new THREE.SphereGeometry(1, 56, 40);
+      deform(g, function (v) { if (v.y > 0) { var k = 1 - 0.62 * v.y; v.x *= k; v.z *= k; } });
+      var m = malzeme(0x4f9b4d, { roughness: 0.3, clearcoat: 1, bumpScale: 0.4 });
+      var k = new THREE.Mesh(g, m); k.scale.set(0.0115, 0.026, 0.0115); k.position.set(-0.062, 1.066, 0.050); k.rotation.z = -0.6;
+      var kanal = tup([[-0.054, 1.086, 0.047], [-0.042, 1.098, 0.041], [-0.030, 1.092, 0.032]], 0.0028, malzeme(0x9bbf5a, { roughness: 0.4 }), 16);
+      organKaydet("safra", [k, kanal]);
+    })();
+
+    // mide (J biçimli: fundus, gövde, antrum, pilor) + duodenum
+    (function () {
+      var g = inceltilmis([[0.097, 1.150, 0.016], [0.108, 1.112, 0.030], [0.094, 1.076, 0.040], [0.054, 1.054, 0.044], [0.014, 1.058, 0.040], [-0.012, 1.064, 0.036]],
+        [0.029, 0.036, 0.034, 0.027, 0.018, 0.011], 120);
+      kabart(g, 38, 0.0016);
+      var m = malzeme(0xe59a77, { roughness: 0.4, clearcoat: 0.8, bumpMap: dokuKaba, bumpScale: 1.1 });
+      var mide = new THREE.Mesh(g, m);
+      var fundus = elips(0.029, 0.029, 0.029, m, 0.097, 1.150, 0.016); fundus.scale.set(0.029, 0.027, 0.029);
+      var pilor = elips(0.011, 0.011, 0.011, m, -0.012, 1.064, 0.036);
+      organKaydet("mide", [mide, fundus, pilor]);
+    })();
+
+    // dalak (muz biçimli, hafif yivli)
+    (function () {
+      var g = new THREE.SphereGeometry(1, 64, 48);
+      deform(g, function (v) { v.x += 0.30 * v.y * v.y; v.z *= 1 - 0.12 * Math.max(0, -v.x); v.multiplyScalar(1 + 0.03 * (fbm(v.x * 3, v.y * 3, v.z * 3, 2) - 0.4)); });
+      lekele(g, 0x7a4a6e, 0.08, 6);
+      var m = new THREE.Mesh(g, vm(0x8d5fa8, { roughness: 0.38, clearcoat: 0.85, bumpScale: 0.5 }));
+      m.scale.set(0.020, 0.044, 0.018); m.position.set(0.146, 1.122, -0.050); m.rotation.z = 0.25;
+      organKaydet("dalak", [m]);
+    })();
+
+    // pankreas (baş, gövde, kuyruk; loblu yüzey)
+    (function () {
+      var g = inceltilmis([[-0.038, 1.026, 0.002], [-0.028, 1.031, 0.000], [-0.004, 1.046, -0.014], [0.030, 1.060, -0.026], [0.070, 1.080, -0.036], [0.114, 1.100, -0.046]],
+        [0.003, 0.016, 0.0145, 0.012, 0.0095, 0.0003], 100);
+      kabart(g, 85, 0.0030);
+      organKaydet("pankreas", [new THREE.Mesh(g, malzeme(0xe8c66d, { roughness: 0.6, clearcoat: 0.2, bumpMap: dokuKaba, bumpScale: 1.2 }))]);
+    })();
+
+    // böbrekler (fasulye biçimli, hilum çukurlu) + böbreküstü bezleri + üreterler
+    (function () {
+      function bg() {
+        var g = new THREE.SphereGeometry(1, 96, 72);
+        deform(g, function (v) {
+          if (v.x > 0) v.x -= 0.62 * v.x * gauss(v.y / 0.40);
+          v.x += 0.08 * v.y * v.y;
+        });
+        lekele(g, 0x9a3f35, 0.06, 7);
+        return g;
+      }
+      var m = vm(0xa64b40, { roughness: 0.34, clearcoat: 0.9, bumpScale: 0.5 });
+      var sag = new THREE.Mesh(bg(), m); sag.scale.set(0.023, 0.047, 0.021); sag.position.set(-0.074, 1.045, -0.078); sag.rotation.z = 0.15;
+      var sol = new THREE.Mesh(bg(), m); sol.scale.set(-0.023, 0.047, 0.021); sol.position.set(0.074, 1.05, -0.078); sol.rotation.z = -0.15;
+      var bm = malzeme(0xe3b867, { roughness: 0.55, clearcoat: 0.3, bumpMap: dokuKaba });
+      var ba1 = elips(0.014, 0.006, 0.010, bm, -0.066, 1.096, -0.074); ba1.rotation.z = 0.35;
+      var ba2 = elips(0.014, 0.006, 0.010, bm, 0.066, 1.101, -0.074); ba2.rotation.z = -0.35;
+      var um = malzeme(0xe3d196, { roughness: 0.45, clearcoat: 0.6 });
+      var u1 = tup([[-0.056, 1.030, -0.072], [-0.046, 0.990, -0.060], [-0.036, 0.930, -0.040], [-0.026, 0.880, -0.010], [-0.016, 0.852, 0.030]], 0.0030, um, 40);
+      var u2 = tup([[0.056, 1.034, -0.072], [0.046, 0.994, -0.060], [0.036, 0.934, -0.040], [0.026, 0.884, -0.010], [0.016, 0.852, 0.030]], 0.0030, um, 40);
+      organKaydet("bobrek", [sag, sol, ba1, ba2, u1, u2]);
+    })();
+
+    // ince bağırsak: duodenum + düzensiz dolanan jejunum/ileum kıvrımları
+    (function () {
+      var pts = [], M = 700;
+      for (var i = 0; i <= M; i++) {
+        var t = i / M, tw = Math.PI * 2;
+        pts.push(new V3(
+          0.066 * Math.sin(tw * 7.25 * t + 0.9 * Math.sin(tw * 3.1 * t + 1) - 1.5708) * (1 - 0.15 * Math.sin(tw * 3 * t)) + 0.006 * Math.sin(tw * 17 * t),
+          0.986 - 0.108 * t + 0.0080 * Math.sin(tw * 13 * t + 0.6) + 0.004 * Math.sin(tw * 29 * t),
+          0.040 + 0.016 * Math.sin(tw * 6.3 * t + 1.1) + 0.007 * Math.sin(tw * 15 * t + 2)
+        ));
+      }
+      pts[0].set(-0.066, 0.986, 0.040);
+      pts.push(new V3(-0.080, 0.872, 0.030));
+      var curve = new THREE.CatmullRomCurve3(pts);
+      var m = new THREE.Mesh(new THREE.TubeGeometry(curve, 2600, 0.0077, 12, false), malzeme(0xe48b99, { roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15, bumpScale: 0.6 }));
+      var duo = tup([[-0.012, 1.064, 0.036], [-0.034, 1.050, 0.026], [-0.046, 1.026, 0.014], [-0.040, 1.004, 0.014], [-0.060, 0.996, 0.030], [-0.066, 0.986, 0.040]], 0.0085, malzeme(0xe29683, { roughness: 0.35, clearcoat: 0.9 }), 50);
+      organKaydet("incebagirsak", [m, duo]);
+    })();
+
+    // kalın bağırsak (haustra bölmeli, çekum, apendiks, rektum)
+    (function () {
+      var cp = [[-0.090, 0.858, 0.022], [-0.094, 0.920, 0.022], [-0.092, 0.985, 0.024], [-0.086, 1.018, 0.034], [-0.045, 1.020, 0.052], [0.000, 1.012, 0.058],
+        [0.050, 1.016, 0.050], [0.094, 1.030, 0.030], [0.100, 0.980, 0.022], [0.098, 0.915, 0.022], [0.085, 0.866, 0.026], [0.056, 0.846, 0.026],
+        [0.024, 0.842, 0.008], [0.004, 0.828, -0.022], [0.000, 0.800, -0.030]];
+      var N = 132, base = 0.0172, rad = [];
+      for (var i = 0; i < N; i++) {
+        var f = 0.70 + 0.30 * Math.abs(Math.cos(i * Math.PI / 4));
+        if (i > 1 && i < 9) f *= 1.12;
+        var kuyruk = N - 1 - i;
+        if (i === 0) f = 0.25; else if (i === 1) f *= 0.8;
+        if (kuyruk === 0) f = 0.15; else if (kuyruk === 1) f = 0.5; else if (kuyruk === 2) f *= 0.8;
+        rad.push(base * f);
+      }
+      var g = inceltilmis(cp, rad, N * 5);
+      var m = malzeme(0xb67a54, { roughness: 0.48, clearcoat: 0.5, bumpMap: dokuKaba, bumpScale: 0.9 });
+      var apendiks = tup([[-0.088, 0.846, 0.034], [-0.080, 0.832, 0.044], [-0.068, 0.828, 0.050]], 0.0034, m, 16);
+      organKaydet("kalinbagirsak", [new THREE.Mesh(g, m), apendiks]);
+    })();
+
+    // mesane (armut biçimli) + üretra
+    organKaydet("mesane", [(function () {
+      var g = new THREE.SphereGeometry(1, 56, 42);
+      deform(g, function (v) { if (v.y > 0) { var k = 1 - 0.28 * v.y; v.x *= k; v.z *= k; } });
+      var m = new THREE.Mesh(g, malzeme(0xe2c26b, { roughness: 0.3, clearcoat: 1, bumpScale: 0.4 }));
+      m.scale.set(0.030, 0.027, 0.028); m.position.set(0, 0.836, 0.044); return m;
+    })(), tup([[0, 0.814, 0.040], [0, 0.792, 0.036]], 0.0042, malzeme(0xd9b95e, { roughness: 0.4 }), 8)]);
+
+    // ===== yardımcılar: geometri birleştirme, kemik ve damar kurma =====
+    function birlestir(geos) {
+      var P = [], N = [], U = [];
+      geos.forEach(function (g0) {
+        var g = g0.index ? g0.toNonIndexed() : g0;
+        P.push(g.attributes.position.array); N.push(g.attributes.normal.array);
+        U.push(g.attributes.uv ? g.attributes.uv.array : new Float32Array(g.attributes.position.count * 2));
+      });
+      function cat(a) { var n = 0, i, o, k = 0; for (i = 0; i < a.length; i++) n += a[i].length; o = new Float32Array(n); for (i = 0; i < a.length; i++) { o.set(a[i], k); k += a[i].length; } return o; }
+      var r = new THREE.BufferGeometry();
+      r.setAttribute("position", new THREE.BufferAttribute(cat(P), 3));
+      r.setAttribute("normal", new THREE.BufferAttribute(cat(N), 3));
+      r.setAttribute("uv", new THREE.BufferAttribute(cat(U), 2));
+      return r;
+    }
+    function yerlestir(g, x, y, z, sx, sy, sz, rx, ry, rz) {
+      g.applyMatrix4(new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx || 0, ry || 0, rz || 0)), new V3(sx, sy, sz)));
+      return g;
+    }
+    function kureG(x, y, z, r, sx, sy, sz, rx, ry, rz) {
+      return yerlestir(new THREE.SphereGeometry(r, 14, 10), x, y, z, sx || 1, sy || 1, sz || 1, rx, ry, rz);
+    }
+    function boruG(pts, r, seg, halka, kapaksiz) {
+      var c = new THREE.CatmullRomCurve3(pts.map(function (p) { return new V3(p[0], p[1], p[2]); }));
+      var l = [new THREE.TubeGeometry(c, seg || 12, r, halka || 8, false)];
+      if (!kapaksiz) { var a = pts[0], b = pts[pts.length - 1]; l.push(kureG(a[0], a[1], a[2], r), kureG(b[0], b[1], b[2], r)); }
+      return l;
+    }
+    function kemikMalz(hex) {
+      return malzeme(hex || 0xe4d6b8, { roughness: 0.62, clearcoat: 0.12, bumpMap: dokuKaba, bumpScale: 0.7, envMapIntensity: 0.3 });
+    }
+    function profilR(y) {
+      if (y <= profil[0].y) return 0.001;
+      for (var i = 0; i < profil.length - 1; i++) {
+        if (y <= profil[i + 1].y) { var t = (y - profil[i].y) / (profil[i + 1].y - profil[i].y); return profil[i].x + (profil[i + 1].x - profil[i].x) * t; }
+      }
+      return 0.05;
+    }
+    var OMURGA_Z = [[0.795, -0.052], [0.85, -0.054], [0.905, -0.042], [0.96, -0.038], [1.005, -0.043], [1.04, -0.050], [1.15, -0.058], [1.275, -0.063], [1.40, -0.054], [1.47, -0.046], [1.50, -0.040], [1.585, -0.030]];
+    function zOmurga(y) {
+      var T = OMURGA_Z;
+      if (y <= T[0][0]) return T[0][1];
+      for (var i = 0; i < T.length - 1; i++) {
+        if (y <= T[i + 1][0]) { var t = (y - T[i][0]) / (T[i + 1][0] - T[i][0]); t = t * t * (3 - 2 * t); return T[i][1] + (T[i + 1][1] - T[i][1]) * t; }
+      }
+      return T[T.length - 1][1];
+    }
+
+    // kafatası: kranyum, yüz, alt çene, dişler, göz çukurları
+    (function () {
+      var M = kemikMalz(), dis = malzeme(0xf1ecdc, { roughness: 0.35, clearcoat: 0.5 }), koyu = malzeme(0x2a2220, { roughness: 0.9, clearcoat: 0 });
+      var kg = new THREE.SphereGeometry(1, 96, 72);
+      deform(kg, function (v) {
+        if (v.y < -0.2) v.y = -0.2 + (v.y + 0.2) * 0.55;
+        v.x *= 1 - 0.10 * Math.max(0, v.z);
+        v.multiplyScalar(1 + 0.02 * (fbm(v.x * 6 + 2, v.y * 6, v.z * 6, 2) - 0.4));
+      });
+      var kranyum = new THREE.Mesh(yerlestir(kg, 0, 1.689, -0.004, 0.074, 0.080, 0.088), M);
+      var yuz = [kureG(0, 1.620, 0.060, 1, 0.038, 0.030, 0.034)];
+      [-1, 1].forEach(function (s) {
+        yuz.push.apply(yuz, boruG([[s * 0.062, 1.650, 0.022], [s * 0.063, 1.640, 0.052], [s * 0.046, 1.636, 0.078], [s * 0.026, 1.640, 0.088]], 0.0055, 16, 8));
+      });
+      yuz.push.apply(yuz, boruG([[-0.042, 1.690, 0.078], [-0.018, 1.694, 0.087], [0.018, 1.694, 0.087], [0.042, 1.690, 0.078]], 0.0060, 16, 8));
+      yuz.push(kureG(0, 1.664, 0.090, 1, 0.005, 0.016, 0.004));
+      // alt çene
+      yuz.push.apply(yuz, boruG([[-0.058, 1.632, 0.002], [-0.054, 1.598, 0.012], [-0.036, 1.572, 0.050], [0, 1.564, 0.068], [0.036, 1.572, 0.050], [0.054, 1.598, 0.012], [0.058, 1.632, 0.002]], 0.0058, 40, 8));
+      var disler = [];
+      for (var j = 0; j < 2; j++) {
+        for (var i = -7; i <= 7; i++) {
+          var a = i / 7 * 1.2;
+          disler.push(kureG(0.031 * Math.sin(a) * 1.15, j ? 1.581 : 1.596, 0.036 + 0.030 * Math.cos(a) - (j ? 0.004 : 0), 1, 0.0046, 0.0062, 0.0042));
+        }
+      }
+      var gozler = [];
+      [-1, 1].forEach(function (s) { gozler.push(kureG(s * 0.030, 1.664, 0.080, 0.013, 1, 1.05, 0.35)); });
+      gozler.push(kureG(0, 1.642, 0.090, 1, 0.007, 0.010, 0.004));
+      organKaydet("kafatasi", [kranyum, new THREE.Mesh(birlestir(yuz), M), new THREE.Mesh(birlestir(disler), dis), new THREE.Mesh(birlestir(gozler), koyu)], null, "iskelet");
+    })();
+
+    // omurga: 24 omur, disk yastıkları, sakrum, koksiks
+    (function () {
+      var M = kemikMalz(), DM = malzeme(0x9fb2bd, { roughness: 0.5, clearcoat: 0.4 });
+      var lv = [], i;
+      for (i = 0; i < 7; i++) lv.push({ y: 1.585 - i * 0.0155, h: 0.0105, r: 0.0072 + i * 0.0005, sp: 0.010, tw: 0.014, dn: 0.2 });
+      for (i = 0; i < 12; i++) lv.push({ y: 1.468 - i * 0.0392, h: 0.031, r: 0.0095 + i * 0.0003, sp: 0.022, tw: 0.020, dn: 0.9 });
+      for (i = 0; i < 5; i++) lv.push({ y: 1.005 - i * 0.0255, h: 0.021, r: 0.0140 + i * 0.0005, sp: 0.016, tw: 0.030, dn: 0.1 });
+      var kem = [], dsk = [];
+      lv.forEach(function (L, k) {
+        var z = zOmurga(L.y), g = new THREE.CylinderGeometry(L.r, L.r * 1.07, L.h, 18, 2);
+        deform(g, function (v) { var s = 1 - 0.10 * Math.cos(v.y / (L.h / 2) * Math.PI / 2); v.x *= s; v.z *= s * 0.86; });
+        kem.push(yerlestir(g, 0, L.y, z, 1, 1, 1));
+        var zb = z - L.r * 0.80;
+        kem.push.apply(kem, boruG([[0, L.y + 0.002, zb], [0, L.y - L.sp * L.dn * 0.4, zb - L.sp * 0.6], [0, L.y - L.sp * L.dn * 0.8, zb - L.sp]], 0.0034, 6, 6));
+        var zt = z - L.r * 0.5;
+        kem.push.apply(kem, boruG([[-L.tw, L.y + 0.003, zt - 0.002], [0, L.y + 0.003, zt + 0.001], [L.tw, L.y + 0.003, zt - 0.002]], 0.0030, 8, 6));
+        if (k < lv.length - 1) {
+          var N = lv[k + 1], top = L.y - L.h / 2, bot = N.y + N.h / 2, gap = top - bot;
+          var d = new THREE.CylinderGeometry((L.r + N.r) / 2 * 1.04, (L.r + N.r) / 2 * 1.04, Math.max(0.002, gap * 0.98), 18, 1);
+          deform(d, function (v) { v.z *= 0.86; });
+          dsk.push(yerlestir(d, 0, (top + bot) / 2, (z + zOmurga(N.y)) / 2, 1, 1, 1));
+        }
+      });
+      var sg = new THREE.SphereGeometry(1, 48, 36);
+      deform(sg, function (v) { var t = (v.y + 1) / 2; v.x *= 0.40 + 0.60 * t; v.z -= 0.45 * (1 - v.y * v.y); });
+      kem.push(yerlestir(sg, 0, 0.845, zOmurga(0.845), 0.042, 0.044, 0.024));
+      kem.push.apply(kem, boruG([[0, 0.806, -0.050], [0, 0.795, -0.046], [0, 0.788, -0.040]], 0.0055, 8, 8));
+      organKaydet("omurga", [new THREE.Mesh(birlestir(kem), M), new THREE.Mesh(birlestir(dsk), DM)], null, "iskelet");
+    })();
+
+    // kaburgalar (12 çift) + kıkırdaklar
+    (function () {
+      var M = kemikMalz(), KM = malzeme(0xc9d7d4, { roughness: 0.5, clearcoat: 0.4 });
+      var kem = [], kik = [];
+      [-1, 1].forEach(function (sg) {
+        for (var i = 1; i <= 12; i++) {
+          var yb = 1.468 - (i - 1) * 0.0392, bz = zOmurga(yb) - 0.003;
+          var a = 0.94 * profilR(yb) * 1.08;
+          var on = Math.min(0.0845, 0.86 * profilR(yb) * 0.64);
+          var zc = (on + bz) / 2, b = (on - bz) / 2;
+          var phiSon = i <= 10 ? 0.55 : (i === 11 ? 1.75 : 2.0);
+          var drop = i <= 10 ? 0.010 + 0.0075 * (i - 1) : 0.05;
+          var pts = [], n = 16;
+          for (var j = 0; j <= n; j++) {
+            var u = j / n, phi = Math.PI + (phiSon - Math.PI) * u;
+            pts.push([sg * (0.020 + (a - 0.020) * Math.sin(phi)), yb + 0.005 * Math.sin(u * Math.PI) - drop * Math.pow(u, 1.5), zc + b * Math.cos(phi)]);
+          }
+          kem.push.apply(kem, boruG(pts, i > 10 ? 0.0028 : 0.0034, 28, 8));
+          if (i <= 10) {
+            var E = pts[n], S;
+            if (i <= 7) S = [sg * 0.016, 1.425 - (i - 1) * 0.0365, 0.0865];
+            else S = [sg * (0.018 + 0.005 * (i - 8)), 1.180 - 0.009 * (i - 8), 0.0845];
+            var mid = [(E[0] + S[0]) / 2, (E[1] + S[1]) / 2 + 0.003, (E[2] + S[2]) / 2 + 0.002];
+            kik.push.apply(kik, boruG([E, mid, S], 0.0030, 14, 8));
+          }
+        }
+      });
+      organKaydet("kaburga", [new THREE.Mesh(birlestir(kem), M), new THREE.Mesh(birlestir(kik), KM)], null, "iskelet");
+    })();
+
+    // göğüs kemiği (manubriyum, gövde, ksifoid)
+    (function () {
+      var g = [kureG(0, 1.425, 0.0815, 1, 0.026, 0.022, 0.0065, -0.07), kureG(0, 1.313, 0.0865, 1, 0.0155, 0.100, 0.0065, -0.07), kureG(0, 1.183, 0.0905, 1, 0.007, 0.018, 0.0045, -0.07)];
+      organKaydet("gogus", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // omuz kuşağı: köprücük kemiği + kürek kemiği
+    (function () {
+      var g = [];
+      [-1, 1].forEach(function (s) {
+        g.push.apply(g, boruG([[s * 0.016, 1.434, 0.074], [s * 0.050, 1.446, 0.086], [s * 0.096, 1.452, 0.073], [s * 0.140, 1.452, 0.034], [s * 0.172, 1.446, 0.010]], 0.0044, 30, 8));
+        var kg = new THREE.SphereGeometry(1, 40, 30);
+        deform(kg, function (v) { var t = (v.y + 1) / 2; v.x *= 0.25 + 0.75 * t; });
+        g.push(yerlestir(kg, s * 0.090, 1.375, -0.068, 0.046, 0.058, 0.0055, 0, -s * 0.5, 0));
+        g.push.apply(g, boruG([[s * 0.056, 1.398, -0.074], [s * 0.098, 1.412, -0.074], [s * 0.140, 1.440, -0.050], [s * 0.168, 1.452, -0.020], [s * 0.176, 1.448, 0.004]], 0.0050, 24, 8));
+        g.push(kureG(s * 0.172, 1.424, -0.012, 0.0125, 1, 1.2, 0.7));
+      });
+      organKaydet("omuz", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // leğen kemiği
+    (function () {
+      var g = [];
+      [-1, 1].forEach(function (s) {
+        var ig = new THREE.SphereGeometry(1, 48, 36);
+        deform(ig, function (v) { if (v.y < 0) v.z *= 1 + 0.2 * v.y; });
+        g.push(yerlestir(ig, s * 0.100, 0.935, -0.012, 0.012, 0.044, 0.058, 0, s * 0.6, -s * 0.15));
+        g.push.apply(g, boruG([[s * 0.080, 0.905, 0.000], [s * 0.076, 0.860, -0.030], [s * 0.070, 0.824, -0.040], [s * 0.052, 0.810, -0.014], [s * 0.032, 0.814, 0.050], [s * 0.006, 0.832, 0.078]], 0.0072, 30, 8));
+        g.push.apply(g, boruG([[s * 0.085, 0.885, 0.018], [s * 0.056, 0.862, 0.052], [s * 0.010, 0.848, 0.078]], 0.0062, 16, 8));
+      });
+      organKaydet("pelvis", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // uyluk kemiği (femur)
+    (function () {
+      var g = [];
+      [-1, 1].forEach(function (s) {
+        g.push(inceltilmis([[s * 0.078, 0.886, 0.004], [s * 0.097, 0.868, 0.002], [s * 0.103, 0.852, 0.001], [s * 0.095, 0.72, 0.008], [s * 0.089, 0.58, 0.014], [s * 0.088, 0.470, 0.014]],
+          [0.0070, 0.0085, 0.0120, 0.0098, 0.0100, 0.0125], 40));
+        g.push(kureG(s * 0.075, 0.887, 0.004, 0.0165));
+        g.push(kureG(s * 0.079, 0.455, 0.016, 0.0125), kureG(s * 0.097, 0.455, 0.016, 0.0125));
+      });
+      organKaydet("uyluk", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // kol kemikleri: humerus, ulna, radius
+    (function () {
+      var g = [];
+      [-1, 1].forEach(function (s) {
+        g.push(inceltilmis([[s * 0.182, 1.412, 0.000], [s * 0.205, 1.335, 0.004], [s * 0.222, 1.235, 0.008], [s * 0.230, 1.175, 0.011]], [0.0090, 0.0082, 0.0074, 0.0100], 24));
+        g.push(kureG(s * 0.178, 1.418, -0.001, 0.0125));
+        g.push(inceltilmis([[s * 0.222, 1.178, 0.002], [s * 0.230, 1.100, 0.014], [s * 0.236, 1.020, 0.022], [s * 0.240, 0.955, 0.030]], [0.0070, 0.0050, 0.0042, 0.0046], 24));
+        g.push(inceltilmis([[s * 0.236, 1.172, 0.018], [s * 0.242, 1.100, 0.030], [s * 0.249, 1.020, 0.040], [s * 0.250, 0.952, 0.046]], [0.0045, 0.0048, 0.0058, 0.0075], 24));
+        g.push(kureG(s * 0.224, 1.180, 0.000, 0.0085));
+      });
+      organKaydet("kol", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // el kemikleri: 8 el bileği + 5 el tarağı + 14 parmak kemiği
+    (function () {
+      var g = [];
+      [-1, 1].forEach(function (s) {
+        for (var c = 0; c < 8; c++) g.push(kureG(s * (0.247 + ((c % 4) - 1.5) * 0.0068), 0.940 - Math.floor(c / 4) * 0.009, 0.044 + (c % 2) * 0.002, 0.0046));
+        var oran = [0.85, 0.95, 1.0, 0.95];
+        for (var k = 0; k < 4; k++) {
+          var x0 = s * (0.247 + (k - 1.5) * 0.0050), x1 = s * (0.247 + (k - 1.5) * 0.0072), f = oran[k], y = 0.890, z = 0.048;
+          g.push.apply(g, boruG([[x0, 0.925, 0.045], [x1, y, z]], 0.0030, 4, 6));
+          [0.020, 0.012, 0.010].forEach(function (len) {
+            var ny = y - len * f, nz = z + 0.003;
+            g.push.apply(g, boruG([[x1, y - 0.002, z], [x1, ny, nz]], 0.0022, 4, 6));
+            y = ny; z = nz;
+          });
+        }
+        g.push.apply(g, boruG([[s * 0.250, 0.930, 0.046], [s * 0.262, 0.905, 0.052]], 0.0034, 4, 6));
+        g.push.apply(g, boruG([[s * 0.262, 0.905, 0.052], [s * 0.268, 0.882, 0.056], [s * 0.270, 0.866, 0.058]], 0.0025, 6, 6));
+      });
+      organKaydet("el", [new THREE.Mesh(birlestir(g), kemikMalz())], null, "iskelet");
+    })();
+
+    // ===== damar sistemi =====
+    // atar: kırmızı, topl: mavi. Her damar {p: noktalar, r: yarıçap}. Tıklama için görünmez, kalın "yakalama" tüpleri eklenir.
+    var atarM = function () { return malzeme(0xb8302d, { roughness: 0.38, clearcoat: 0.7 }); };
+    var toplM = function () { return malzeme(0x3f5fa6, { roughness: 0.42, clearcoat: 0.6 }); };
+    function damarKaydet(anahtar, atar, topl, ek) {
+      var gA = [], gT = [], gP = [];
+      function isle(liste, hedef) {
+        liste.forEach(function (d) {
+          hedef.push.apply(hedef, boruG(d.p, d.r, d.seg || Math.max(6, d.p.length * 5), d.halka || 8, d.kapaksiz));
+          var c = new THREE.CatmullRomCurve3(d.p.map(function (q) { return new V3(q[0], q[1], q[2]); }));
+          gP.push(new THREE.TubeGeometry(c, Math.max(3, d.p.length * 2), Math.max(d.r * 3, 0.0065), 5, false));
+        });
+      }
+      isle(atar, gA); isle(topl, gT);
+      var ogeler = [];
+      if (gA.length) ogeler.push(new THREE.Mesh(birlestir(gA), atarM()));
+      if (gT.length) ogeler.push(new THREE.Mesh(birlestir(gT), toplM()));
+      var py = new THREE.Mesh(birlestir(gP), malzeme(0xffffff)); py.visible = false; ogeler.push(py);
+      organKaydet(anahtar, ogeler, ek, "damar");
+    }
+    function zA(y) { return zOmurga(y) + (y > 1.04 ? 0.020 : 0.025); }
+
+    // aort (inen + karın), iliyak ayrımı gerçek bacak damarlarında devam eder
+    (function () {
+      var Y = [1.272, 1.22, 1.16, 1.10, 1.04, 0.98, 0.935], X = [0.037, 0.035, 0.031, 0.025, 0.019, 0.014, 0.008];
+      var P = Y.map(function (y, i) { return [X[i], y, i === 0 ? -0.036 : zA(y)]; });
+      damarKaydet("aort", [{ p: P.slice(0, 4), r: 0.0095, seg: 30 }, { p: P.slice(3), r: 0.0080, seg: 30 }], []);
+    })();
+
+    // şah damarları (karotis) ve beyin tabanındaki damar halkası
+    (function () {
+      var A = [];
+      function yan(s, bas, orta) {
+        // orta: ortak karotis noktaları (x pozitif sağ taraf için kullanılır, s ile çarpılır)
+        A.push({ p: bas, r: 0.0036, seg: 28 });
+        var d = bas[bas.length - 1];
+        A.push({ p: [d, [s * 0.030, 1.592, 0.012], [s * 0.033, 1.620, 0.004], [s * 0.028, 1.642, -0.004], [s * 0.016, 1.652, 0.002]], r: 0.0026, seg: 20 });
+        A.push({ p: [d, [s * 0.034, 1.580, 0.034], [s * 0.046, 1.598, 0.052], [s * 0.052, 1.622, 0.052], [s * 0.050, 1.650, 0.036]], r: 0.0022, seg: 20 });
+      }
+      yan(-1, [[-0.026, 1.404, 0.006], [-0.022, 1.440, 0.012], [-0.020, 1.490, 0.014], [-0.022, 1.535, 0.014], [-0.025, 1.562, 0.016]]);
+      yan(1, [[0.012, 1.424, -0.002], [0.020, 1.455, 0.008], [0.022, 1.495, 0.014], [0.023, 1.535, 0.014], [0.025, 1.562, 0.016]]);
+      var halka = [];
+      for (var i = 0; i <= 12; i++) { var a = i / 12 * Math.PI * 2; halka.push([0.012 * Math.cos(a), 1.650, 0.002 + 0.015 * Math.sin(a)]); }
+      A.push({ p: halka, r: 0.0016, seg: 24, kapaksiz: true });
+      damarKaydet("karotis", A, []);
+    })();
+
+    // juguler toplardamarlar
+    (function () {
+      var T = [
+        { p: [[-0.034, 1.402, -0.002], [-0.036, 1.440, 0.004], [-0.037, 1.500, 0.006], [-0.036, 1.550, 0.004], [-0.034, 1.590, 0.000], [-0.030, 1.622, -0.008]], r: 0.0044, seg: 28 },
+        { p: [[-0.030, 1.404, 0.002], [-0.005, 1.414, 0.012], [0.020, 1.416, 0.008], [0.036, 1.420, 0.004]], r: 0.0050, seg: 14 },
+        { p: [[0.036, 1.420, 0.004], [0.039, 1.460, 0.004], [0.038, 1.510, 0.006], [0.036, 1.550, 0.004], [0.034, 1.590, 0.000], [0.030, 1.622, -0.008]], r: 0.0044, seg: 28 }
+      ];
+      damarKaydet("juguler", [], T);
+    })();
+
+    // kol damarları (atardamar + toplardamar, iki kol)
+    (function () {
+      var A = [], T = [];
+      [-1, 1].forEach(function (s) {
+        var kok = s < 0 ? [-0.026, 1.404, 0.006] : [0.036, 1.398, -0.006];
+        var ara = s < 0 ? [[-0.058, 1.424, 0.014], [-0.098, 1.438, 0.014], [-0.140, 1.440, 0.006]] : [[0.066, 1.414, 0.004], [0.104, 1.430, 0.010], [0.142, 1.436, 0.004]];
+        A.push({ p: [kok].concat(ara, [[s * 0.176, 1.420, 0.000]]), r: 0.0036, seg: 24 });
+        var br = [[s * 0.176, 1.420, 0.000], [s * 0.192, 1.352, 0.014], [s * 0.208, 1.268, 0.020], [s * 0.220, 1.200, 0.024], [s * 0.224, 1.172, 0.026]];
+        var ra = [[s * 0.224, 1.172, 0.026], [s * 0.234, 1.120, 0.036], [s * 0.245, 1.040, 0.046], [s * 0.252, 0.960, 0.054]];
+        var ul = [[s * 0.224, 1.172, 0.026], [s * 0.224, 1.120, 0.030], [s * 0.232, 1.040, 0.036], [s * 0.240, 0.962, 0.044]];
+        A.push({ p: br, r: 0.0030, seg: 24 }, { p: ra, r: 0.0020, seg: 18 }, { p: ul, r: 0.0020, seg: 18 });
+        A.push({ p: [[s * 0.252, 0.945, 0.056], [s * 0.248, 0.925, 0.058], [s * 0.240, 0.915, 0.056], [s * 0.236, 0.930, 0.050], [s * 0.242, 0.952, 0.046]], r: 0.0016, seg: 14 });
+        function kay(q, dx, dz) { return q.map(function (n) { return [n[0] - s * dx, n[1], n[2] + dz]; }); }
+        var vb = s < 0 ? [-0.034, 1.404, 0.000] : [0.036, 1.420, 0.004];
+        var sv = s < 0 ? [[-0.060, 1.416, 0.026], [-0.100, 1.430, 0.026], [-0.142, 1.432, 0.018]] : [[0.070, 1.428, 0.026], [0.108, 1.436, 0.026], [0.146, 1.434, 0.018]];
+        T.push({ p: [vb].concat(sv, [[s * 0.178, 1.414, 0.010]]), r: 0.0046, seg: 24 });
+        T.push({ p: kay(br, 0.008, 0.006), r: 0.0036, seg: 24 });
+        T.push({ p: kay(ra, 0.007, 0.005), r: 0.0024, seg: 18 }, { p: kay(ul, 0.007, 0.005), r: 0.0024, seg: 18 });
+      });
+      damarKaydet("koldamar", A, T);
+    })();
+
+    // bacak damarları (iliyak + femoral) ve alt ana toplardamar
+    (function () {
+      var A = [], T = [], zb = zA(0.935);
+      [-1, 1].forEach(function (s) {
+        var ara = s < 0 ? [[0.008, 0.935, zb], [-0.012, 0.925, zb + 0.012], [-0.040, 0.903, zb + 0.014], [-0.062, 0.878, 0.024]]
+                        : [[0.008, 0.935, zb], [0.028, 0.918, zb + 0.004], [0.048, 0.896, zb + 0.014], [0.064, 0.872, 0.024]];
+        var fem = [[s * 0.074, 0.858, 0.040], [s * 0.070, 0.800, 0.036], [s * 0.068, 0.700, 0.027], [s * 0.072, 0.580, 0.021], [s * 0.078, 0.460, 0.020]];
+        A.push({ p: ara.concat([fem[0]]), r: 0.0050, seg: 20 }, { p: fem, r: 0.0042, seg: 24 });
+        var fv = fem.map(function (n) { return [n[0] - s * 0.011, n[1], n[2] + 0.004]; });
+        var ven = s < 0 ? [[-0.020, 0.928, zb], [-0.042, 0.905, zb + 0.002], [-0.060, 0.880, 0.020]] : [[-0.020, 0.928, zb], [0.002, 0.912, zb + 0.003], [0.032, 0.896, zb + 0.004], [0.052, 0.876, 0.022]];
+        T.push({ p: ven.concat([fv[0]]), r: 0.0056, seg: 20 }, { p: fv, r: 0.0050, seg: 24 });
+      });
+      damarKaydet("bacakdamar", A, T);
+      // alt ana toplardamar: kalbin sağ kulakçığından bifurkasyona
+      var Y = [1.12, 1.05, 0.985, 0.93], X = [-0.029, -0.024, -0.021, -0.020];
+      var P = [[-0.028, 1.21, 0.002], [-0.030, 1.17, -0.022]].concat(Y.map(function (y, i) { return [X[i], y, zA(y)]; }));
+      damarKaydet("altvenakava", [], [{ p: P, r: 0.0092, seg: 40 }]);
+    })();
+
+    // böbrek damarları
+    (function () {
+      var A = [
+        { p: [[0.016, 1.034, -0.026], [-0.006, 1.037, -0.012], [-0.026, 1.040, -0.012], [-0.046, 1.044, -0.040], [-0.061, 1.046, -0.074]], r: 0.0036, seg: 20 },
+        { p: [[0.020, 1.034, -0.027], [0.040, 1.040, -0.045], [0.056, 1.045, -0.062], [0.063, 1.049, -0.074]], r: 0.0036, seg: 16 }
+      ];
+      var T = [
+        { p: [[-0.024, 1.026, -0.028], [-0.046, 1.034, -0.050], [-0.060, 1.040, -0.070]], r: 0.0046, seg: 14 },
+        { p: [[-0.020, 1.022, -0.028], [-0.004, 1.022, -0.016], [0.020, 1.024, -0.016], [0.044, 1.032, -0.044], [0.060, 1.040, -0.070]], r: 0.0046, seg: 22 }
+      ];
+      damarKaydet("bobrekdamar", A, T);
+    })();
+
+    // portal ven, çölyak, hepatik, splenik ve mezenter damarları
+    (function () {
+      var A = [
+        { p: [[0.020, 1.075, -0.028], [0.030, 1.075, -0.010], [0.030, 1.072, 0.004]], r: 0.0042, seg: 10 },
+        { p: [[0.030, 1.072, 0.004], [0.010, 1.078, 0.016], [-0.020, 1.090, 0.032], [-0.046, 1.100, 0.038]], r: 0.0030, seg: 16 },
+        { p: [[0.030, 1.072, 0.004], [0.056, 1.082, -0.020], [0.092, 1.100, -0.036], [0.124, 1.116, -0.044], [0.140, 1.122, -0.046]], r: 0.0030, seg: 20 },
+        { p: [[0.017, 1.045, -0.026], [0.018, 1.030, -0.008], [0.020, 1.010, 0.012], [0.020, 0.990, 0.030]], r: 0.0034, seg: 14 }
+      ];
+      for (var j = 0; j < 7; j++) {
+        var ex = -0.062 + 0.020 * j, ey = 0.900 + 0.016 * ((j * 2) % 4), mx = (0.020 + ex) / 2;
+        A.push({ p: [[0.020, 0.990, 0.030], [mx, 0.980 - 0.004 * (j % 3), 0.046], [ex, ey, 0.050]], r: 0.0016, seg: 8, halka: 6 });
+      }
+      var T = [
+        { p: [[0.140, 1.114, -0.050], [0.104, 1.090, -0.046], [0.062, 1.070, -0.044], [0.030, 1.062, -0.020], [0.006, 1.056, 0.014]], r: 0.0036, seg: 22 },
+        { p: [[0.010, 0.990, 0.034], [0.008, 1.020, 0.030], [0.006, 1.056, 0.014]], r: 0.0050, seg: 12 },
+        { p: [[0.006, 1.056, 0.014], [-0.014, 1.072, 0.022], [-0.036, 1.088, 0.026], [-0.054, 1.100, 0.026]], r: 0.0056, seg: 16 }
+      ];
+      damarKaydet("portal", A, T);
+    })();
+
+    // akciğer damarları: hilumdan akciğer içine dallanan arter ve ven ağaçları
+    (function () {
+      var A = [], T = [], dik = new V3(0, 0, 1);
+      function agac(kok, yon, boy, r, derin, tohum, liste, kutu) {
+        var son = kok.clone().add(yon.clone().multiplyScalar(boy));
+        function icinde(p) { var dx = (p.x - kutu.c.x) / kutu.r[0], dy = (p.y - kutu.c.y) / kutu.r[1], dz = (p.z - kutu.c.z) / kutu.r[2]; return dx * dx + dy * dy + dz * dz < 1; }
+        for (var dn = 0; dn < 4 && !icinde(son); dn++) {
+          yon = yon.clone().lerp(kutu.c.clone().sub(kok).normalize(), 0.5).normalize();
+          son = kok.clone().add(yon.clone().multiplyScalar(boy * (dn > 2 ? 0.5 : 1)));
+        }
+        if (!icinde(son)) return;
+        liste.push({ p: [kok.toArray(), kok.clone().lerp(son, 0.5).toArray(), son.toArray()], r: r, seg: 4, halka: 5, kapaksiz: true });
+        if (derin <= 0) return;
+        var ax = new V3(hash3(tohum, derin, 1.3) - 0.5, hash3(tohum + 1, derin, 2.9) - 0.5, hash3(tohum + 2, derin, 4.1) - 0.5).cross(yon);
+        if (ax.lengthSq() < 1e-6) ax.copy(dik);
+        ax.normalize();
+        for (var k = 0; k < 2; k++) {
+          var ang = (k ? 1 : -1) * (0.42 + 0.35 * hash3(tohum + k * 7, derin, 1.7));
+          var d2 = yon.clone().applyAxisAngle(ax, ang); d2.y -= 0.05; d2.normalize();
+          agac(son, d2, boy * 0.84, Math.max(r * 0.74, 0.0006), derin - 1, tohum * 2 + k + 1, liste, kutu);
+        }
+      }
+      var sagK = { c: new V3(-0.092, 1.305, -0.006), r: [0.056, 0.118, 0.052] }, solK = { c: new V3(0.094, 1.30, -0.006), r: [0.054, 0.112, 0.050] };
+      agac(new V3(-0.062, 1.326, -0.004), new V3(-1, 0.05, -0.1).normalize(), 0.036, 0.0050, 6, 3, T, sagK);
+      agac(new V3(-0.058, 1.300, -0.016), new V3(-1, -0.10, -0.25).normalize(), 0.036, 0.0042, 6, 11, A, sagK);
+      agac(new V3(0.068, 1.326, -0.006), new V3(1, 0.05, -0.1).normalize(), 0.036, 0.0050, 6, 23, T, solK);
+      agac(new V3(0.062, 1.300, -0.016), new V3(1, -0.10, -0.25).normalize(), 0.036, 0.0042, 6, 37, A, solK);
+      A.push({ p: [[-0.060, 1.304, -0.014], [-0.046, 1.314, -0.014], [-0.030, 1.322, -0.014]], r: 0.0040, seg: 10 });
+      A.push({ p: [[0.062, 1.302, -0.014], [0.057, 1.312, -0.013], [0.052, 1.322, -0.012]], r: 0.0040, seg: 8 });
+      damarKaydet("akcigerdamar", A, T);
+    })();
+
+    // ----- kamera / etkileşim -----
+    var VARSAYILAN = { yaw: 0.45, pitch: 0.06, dist: 1.62, tx: 0, ty: 1.27, tz: 0 };
+    var st = Object.assign({}, VARSAYILAN), hedef = Object.assign({}, VARSAYILAN);
+    function kameraGuncelle() {
+      var cp = Math.cos(st.pitch);
+      camera.position.set(st.tx + st.dist * Math.sin(st.yaw) * cp, st.ty + st.dist * Math.sin(st.pitch), st.tz + st.dist * Math.cos(st.yaw) * cp);
+      camera.lookAt(st.tx, st.ty, st.tz);
+    }
+    function boyutla() {
+      var w = cerceve.clientWidth, h = cerceve.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    if (window.ResizeObserver) new ResizeObserver(boyutla).observe(cerceve);
+    window.addEventListener("resize", boyutla);
+    boyutla();
+
+    var secili = null, ustunde = null;
+    var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+    var katmanGorunur = { organ: true, damar: true, iskelet: false };
+    var KATMANLAR = [
+      { k: "organ", ad: "🫀 Organlar", liste: ["beyin", "nefesborusu", "yemekborusu", "akciger", "kalp", "karaciger", "safra", "mide", "pankreas", "dalak", "bobrek", "incebagirsak", "kalinbagirsak", "mesane"] },
+      { k: "damar", ad: "🩸 Damarlar", liste: ["aort", "karotis", "juguler", "koldamar", "bacakdamar", "altvenakava", "bobrekdamar", "portal", "akcigerdamar"] },
+      { k: "iskelet", ad: "🦴 İskelet", liste: ["kafatasi", "omurga", "kaburga", "gogus", "omuz", "kol", "el", "pelvis", "uyluk"] }
+    ];
+    var secilebilir = [];
+    function secilebilirGuncelle() {
+      secilebilir = secimListesi.filter(function (m) { return katmanGorunur[m.userData.katman]; });
+      Array.prototype.forEach.call(chipKutu.children, function (c) {
+        c.style.display = katmanGorunur[c.dataset.katman] ? "" : "none";
+      });
+      Array.prototype.forEach.call(katmanKutu.children, function (b) { b.setAttribute("aria-pressed", katmanGorunur[b.dataset.katman] ? "true" : "false"); });
+    }
+    function katmanAc(k, acik) {
+      katmanGorunur[k] = acik;
+      if (!acik && secili && organlar3[secili] && organlar3[secili].katman === k) sec(null);
+      secilebilirGuncelle();
+    }
+    function sec(anahtar) {
+      secili = anahtar;
+      Array.prototype.forEach.call(chipKutu.children, function (c) { c.classList.toggle("aktif", c.dataset.organ === anahtar); });
+      if (!anahtar) {
+        Object.assign(hedef, VARSAYILAN, { yaw: hedef.yaw });
+        bilgiEl.innerHTML = bilgiVarsayilan;
+        sifirlaBtn.style.display = "none";
+        return;
+      }
+      if (!katmanGorunur[organlar3[anahtar].katman]) { katmanGorunur[organlar3[anahtar].katman] = true; secilebilirGuncelle(); }
+      var kutu = organlar3[anahtar].odakKutu;
+      var merkez = kutu.getCenter(new V3()), boy = kutu.getSize(new V3()).length();
+      hedef.tx = merkez.x; hedef.ty = merkez.y; hedef.tz = merkez.z;
+      hedef.dist = Math.min(1.5, Math.max(0.28, boy * 2.3 + 0.12));
+      var o = window.organlar[anahtar];
+      bilgiEl.innerHTML = "<h3>" + o.ad + "</h3><p>" + o.gorev + "</p><div class='mini'><strong>İlginç bilgi:</strong> " + o.ilginc + "</div><div class='mini'><strong>Sağlık ipucu:</strong> " + o.ipucu + "</div>";
+      sifirlaBtn.style.display = "block";
+    }
+    sifirlaBtn.addEventListener("click", function () { sec(null); });
+
+    // katman düğmeleri ve parça listesi (çipler)
+    var katmanKutu = document.getElementById("v3d-katmanlar");
+    KATMANLAR.forEach(function (K) {
+      var kb = document.createElement("button");
+      kb.type = "button"; kb.className = "v3d-katman"; kb.dataset.katman = K.k; kb.textContent = K.ad;
+      kb.addEventListener("click", function () { katmanAc(K.k, !katmanGorunur[K.k]); });
+      katmanKutu.appendChild(kb);
+      var et = document.createElement("div");
+      et.className = "v3d-grup"; et.dataset.katman = K.k; et.textContent = K.ad;
+      chipKutu.appendChild(et);
+      K.liste.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "v3d-chip"; b.dataset.organ = k; b.dataset.katman = K.k; b.textContent = window.organlar[k].ad;
+        b.addEventListener("click", function () { sec(secili === k ? null : k); });
+        b.addEventListener("mouseenter", function () { ustunde = k; });
+        b.addEventListener("mouseleave", function () { ustunde = null; });
+        chipKutu.appendChild(b);
+      });
+    });
+    secilebilirGuncelle();
+    Object.keys(organlar3).forEach(function (k) {
+      var o = organlar3[k];
+      if (!katmanGorunur[o.katman]) { o.malz.forEach(function (m) { m.opacity = 0; }); o.grup.visible = false; }
+    });
+
+    function isinAt(e) {
+      var r = canvas.getBoundingClientRect();
+      ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ptr, camera);
+      var h = ray.intersectObjects(secilebilir, false);
+      return h.length ? h[0].object.userData.anahtar : null;
+    }
+
+    var isaretler = {}, surukle = null, sonUzaklik = 0, hareket = 0;
+    canvas.addEventListener("pointerdown", function (e) {
+      canvas.setPointerCapture(e.pointerId);
+      isaretler[e.pointerId] = { x: e.clientX, y: e.clientY };
+      surukle = { x: e.clientX, y: e.clientY };
+      hareket = 0;
+      var ids = Object.keys(isaretler);
+      if (ids.length === 2) { var a = isaretler[ids[0]], b = isaretler[ids[1]]; sonUzaklik = Math.hypot(a.x - b.x, a.y - b.y); }
+      canvas.classList.add("tutuyor");
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      var ids = Object.keys(isaretler);
+      if (isaretler[e.pointerId]) {
+        var onceki = isaretler[e.pointerId];
+        var dx = e.clientX - onceki.x, dy = e.clientY - onceki.y;
+        isaretler[e.pointerId] = { x: e.clientX, y: e.clientY };
+        hareket += Math.abs(dx) + Math.abs(dy);
+        if (ids.length === 2) {
+          var a = isaretler[ids[0]], b = isaretler[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (sonUzaklik) hedef.dist = Math.min(3, Math.max(0.2, hedef.dist * (sonUzaklik / d)));
+          sonUzaklik = d;
+        } else {
+          hedef.yaw -= dx * 0.008; st.yaw -= dx * 0.008;
+          hedef.pitch = Math.max(-0.8, Math.min(0.9, hedef.pitch + dy * 0.006)); st.pitch = hedef.pitch;
+        }
+        ipucuEl.style.display = "none";
+      } else {
+        var k = isinAt(e);
+        ustunde = k;
+        canvas.style.cursor = k ? "pointer" : "grab";
+        if (k) {
+          var r = cerceve.getBoundingClientRect();
+          ipucuEl.textContent = window.organlar[k].ad;
+          ipucuEl.style.left = (e.clientX - r.left + 14) + "px";
+          ipucuEl.style.top = (e.clientY - r.top + 12) + "px";
+          ipucuEl.style.display = "block";
+        } else ipucuEl.style.display = "none";
+      }
+    });
+    function birak(e) {
+      if (isaretler[e.pointerId] && hareket < 6 && Object.keys(isaretler).length === 1) {
+        var k = isinAt(e);
+        if (k) sec(k); else if (secili) sec(null);
+      }
+      delete isaretler[e.pointerId];
+      sonUzaklik = 0;
+      if (!Object.keys(isaretler).length) canvas.classList.remove("tutuyor");
+    }
+    canvas.addEventListener("pointerup", birak);
+    canvas.addEventListener("pointercancel", birak);
+    canvas.addEventListener("pointerleave", function () { ustunde = null; ipucuEl.style.display = "none"; });
+    canvas.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      hedef.dist = Math.min(3, Math.max(0.2, hedef.dist * (1 + e.deltaY * 0.0012)));
+    }, { passive: false });
+
+    // ----- çizim döngüsü -----
+    // organı kendi merkezi çevresinde büyütüp küçültür (başlangıç noktasına göre kaymasın)
+    function nabizUygula(o, k) {
+      o.grup.scale.setScalar(k);
+      o.grup.position.copy(o.merkez).multiplyScalar(1 - k);
+    }
+    var saat = new THREE.Clock();
+    function dongu() {
+      requestAnimationFrame(dongu);
+      if (!canvas.offsetParent || document.hidden) return;
+      var t = saat.getElapsedTime();
+      ["yaw", "pitch", "dist", "tx", "ty", "tz"].forEach(function (k) { st[k] += (hedef[k] - st[k]) * 0.11; });
+      kameraGuncelle();
+      Object.keys(organlar3).forEach(function (k) {
+        var o = organlar3[k];
+        var gor = katmanGorunur[o.katman];
+        var hOp = !gor ? 0 : (secili ? (k === secili ? 1 : 0.16) : 1);
+        if (gor && o.katman === "iskelet" && katmanGorunur.organ && k !== secili) hOp = Math.min(hOp, 0.5);
+        var hE = 0;
+        if (k === secili) hE = 0.28 + 0.14 * Math.sin(t * 4);
+        else if (k === ustunde) hE = 0.22;
+        o.malz.forEach(function (m) {
+          m.opacity += (hOp - m.opacity) * 0.14;
+          m.emissiveIntensity += (hE - m.emissiveIntensity) * 0.2;
+        });
+        o.grup.visible = o.malz[0].opacity > 0.01;
+      });
+      var vur = Math.pow(Math.max(0, Math.sin(t * 7.0)), 3);
+      nabizUygula(organlar3.kalp, 1 + 0.035 * vur);
+      nabizUygula(organlar3.akciger, 1 + 0.010 * Math.sin(t * 1.6));
+      renderer.render(scene, camera);
+    }
+    kameraGuncelle();
+    dongu();
+    v3dDurum.style.display = "none";
+  }
+
+  v3dBaslat();
+  var v3dSekme = document.querySelector('[data-sekme="vucut"]');
+  if (v3dSekme) v3dSekme.addEventListener("click", v3dBaslat);
+</script>
+</AnaSablon>
+
+<style is:global>
+  .vki-form { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+  .vki-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.95rem; color: var(--soluk); }
+  .vki-form input { padding: 0.55rem 0.8rem; border: 1px solid var(--kum); border-radius: 6px; font-size: 1rem; font-family: inherit; width: 130px; background: var(--zemin); color: var(--yazi); }
+  .vki-form input:focus { outline: none; border-color: var(--yesil); }
+  .vki-sonuc { margin-top: 1.4rem; }
+  .vki-uyari-kutu { background: var(--kum); border-radius: 12px; padding: 0.9rem 1.1rem; }
+  .vki-ust { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .vki-deger { font-size: 3rem; font-weight: 700; line-height: 1; color: var(--koyu); }
+  .vki-etiket { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px; color: #fff; font-weight: 600; }
+  .vki-olcek-kap { position: relative; margin: 2.2rem 0 0.4rem; }
+  .vki-olcek { display: flex; height: 14px; border-radius: 999px; overflow: hidden; }
+  .vki-olcek span { display: block; height: 100%; }
+  .vki-isaret { position: absolute; top: -17px; width: 0; height: 0; margin-left: -9px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 13px solid var(--yazi); transition: left 0.5s; }
+  .vki-olcek-yazi { display: flex; font-size: 0.78rem; color: var(--soluk); }
+  .vki-olcek-yazi span { text-align: center; }
+  .vki-kutu { background: var(--zemin); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 1rem; border-left: 3px solid var(--yesil); }
+  .vki-kutu h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .vki-kutu ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  .vki-kutu li { margin: 0.25rem 0; }
+  .vki-not { font-size: 0.85rem; color: var(--soluk); margin-top: 1rem; }
+  :root[data-tema="koyu"] .vki-etiket { color: #0f1a16; }
+</style>

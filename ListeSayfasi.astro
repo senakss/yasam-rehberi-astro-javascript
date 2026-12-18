@@ -1,0 +1,36 @@
+---
+// Psikoloji, Kişisel Gelişim ve Sağlık sayfalarının ortak şablonu.
+// Sayfa dosyaları yalnızca başlık, alt yazı ve konu listesini verir.
+// Stiller: src/styles/site.css içindeki ".ps" kuralları
+import AnaSablon from "./AnaSablon.astro";
+
+interface Props {
+  baslik: string;
+  altYazi: string;
+  konular: { id: string; baslik: string; makaleler: { baslik: string; adres: string }[] }[];
+}
+
+const { baslik, altYazi, konular } = Astro.props;
+---
+
+<AnaSablon baslik={baslik}>
+  <div class="ps">
+    <h1>{baslik}</h1>
+    <p class="ps-alt">{altYazi}</p>
+
+    {konular.map((k) => (
+      <section class="ps-bolum" id={k.id}>
+        <h2>{k.baslik}</h2>
+        {k.makaleler.length > 0 ? (
+          <ul class="ps-liste">
+            {k.makaleler.map((m) => (
+              <li><a href={m.adres}><span>{m.baslik}</span><span aria-hidden="true">→</span></a></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="ps-bos">Yazılar yakında eklenecek.</p>
+        )}
+      </section>
+    ))}
+  </div>
+</AnaSablon>

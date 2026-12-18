@@ -1,0 +1,87 @@
+---
+// Tüm sayfaların ortak şablonu: üst menü, ana alan ve alt bilgi.
+// Stiller:  src/styles/site.css     Menü listesi: src/data/menu.js
+// Betikler: public/js/ klasörü (menu-tema.js, sayfa-etkilesim.js, nokta-agi.js)
+import "../styles/site.css";
+import { menu } from "../data/menu.js";
+
+interface Props {
+  baslik: string;
+  aciklama?: string;
+}
+
+const { baslik, aciklama = "Sağlıklı yaşam ve kişisel gelişim rehberi" } = Astro.props;
+const yol = Astro.url.pathname;
+const anaSayfa = yol === "/";
+
+// Google etiketleri (1. Google Ads, 2. Google Analytics). Kimlikler Google'ın verdiği koddaki id değerleridir.
+const GOOGLE_ETIKET_IDLERI = ["GTM-WZMPBDL7", "GTM-TDPSX56R", "GTM-KQQZBR4K"];
+const gtagKod = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());";
+
+// Bir menü başlığı, kendisi ya da alt başlıklarından biri açık sayfadaysa "aktif" olur
+const aktifMi = (oge) =>
+  [oge.adres, ...(oge.alt || []).map((x) => x.adres.split("#")[0])]
+    .some((adres) => (adres === "/" ? anaSayfa : yol.startsWith(adres)));
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <script is:inline set:html={gtagKod}></script>
+    {GOOGLE_ETIKET_IDLERI.map((id) => <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${id}`}></script>)}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={aciklama} />
+    <title>{baslik} · Yaşam Rehberi</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Tema, sayfa çizilmeden önce seçilir (sayfa yanıp sönmesin diye) -->
+    <script is:inline>
+      var tema = null;
+      try { tema = localStorage.getItem("tema"); } catch (e) {}
+      if (!tema) tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik";
+      document.documentElement.setAttribute("data-tema", tema);
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="kutu ust">
+        <a class="logo" href="/">Yaşam Rehberi</a>
+        <nav id="ana-menu" aria-label="Ana menü">
+          {menu.map((m) => (
+            <div class="menu-oge">
+              <a href={m.adres} class={"ust-link" + (aktifMi(m) ? " aktif" : "")}>{m.ad}</a>
+              {m.alt && (
+                <>
+                  <button class="alt-ac" type="button" aria-label={m.ad + " alt başlıklarını aç/kapat"} aria-expanded="false">▾</button>
+                  <div class="alt-menu">
+                    {m.alt.map((x) => <a href={x.adres}>{x.ad}</a>)}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </nav>
+        <div class="ust-sag">
+          <button class="tema-dugme" id="tema-dugme" type="button" aria-label="Karanlık / aydınlık modu değiştir" title="Karanlık / aydınlık mod">Koyu</button>
+          <button class="menu-dugme" id="menu-dugme" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ilerleme" id="ilerleme-genel"></div>
+    <main class="kutu">
+      {!anaSayfa && <canvas class="sayfa-tuval" id="sayfa-tuval" aria-hidden="true"></canvas>}
+      <slot />
+    </main>
+
+    <footer>
+      <p>© 2026 Yaşam Rehberi · Bu sitedeki bilgiler tıbbi tavsiye yerine geçmez. · <a href="/sorumluluk-reddi">Kaynaklar ve sorumluluk reddi</a></p>
+    </footer>
+
+    <script is:inline type="module" src="/js/menu-tema.js"></script>
+    <script is:inline type="module" src="/js/sayfa-etkilesim.js"></script>
+    {!anaSayfa && <script is:inline type="module" src="/js/nokta-agi.js"></script>}
+  </body>
+</html>

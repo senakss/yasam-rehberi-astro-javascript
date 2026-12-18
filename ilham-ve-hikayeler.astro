@@ -1,0 +1,46 @@
+---
+import AnaSablon from "../layouts/AnaSablon.astro";
+import { videolar } from "../data/videolar.js";
+---
+
+<AnaSablon baslik="İlham ve Hikayeler">
+  <div class="ps">
+    <h1>İlham ve Hikayeler</h1>
+    <p class="ps-alt">Psikoloji alanından konuklarla yaptığımız video röportajlar. Bir başlığa tıklayarak videoyu ayrı sayfada izleyebilirsiniz.</p>
+
+    {videolar.map((v) => (
+      <section class="ps-bolum" id={v.anchor}>
+        <h2>{v.baslik}</h2>
+        <p class="ps-metin">{v.metin}</p>
+        <a class="vl-kart" href={`/ilham-ve-hikayeler/${v.slug}`}>
+          <span class="vl-kapak">
+            <img src={`https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`} alt="" loading="lazy" />
+            <span class="vl-oynat" aria-hidden="true"></span>
+          </span>
+          <span class="vl-yazi">
+            <strong>{v.videoBaslik}</strong>
+            <span>Konuk: {v.konuk}, {v.unvan}</span>
+            <span class="vl-izle">Videoyu izle →</span>
+          </span>
+        </a>
+      </section>
+    ))}
+
+    <p class="ps-not">Bu röportajlar genel bilgilendirme amaçlıdır; tanı ya da tedavi yerine geçmez. Ruh sağlığınızla ilgili endişeniz varsa bir uzmana başvurun.</p>
+  </div>
+</AnaSablon>
+
+<style is:global>
+  .ps-not { margin-top: 1.5rem; font-size: 0.88rem; color: var(--soluk); line-height: 1.6; }
+  .ps-metin { margin: 0 0 0.9rem; color: var(--soluk); }
+  .vl-kart { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: center; padding: 0.7rem; border: 1px solid var(--kum); border-radius: 12px; background: var(--beyaz); color: var(--yazi); text-decoration: none; transition: border-color 0.2s; }
+  .vl-kart:hover { border-color: var(--yesil); }
+  .vl-kapak { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1d2a26; }
+  .vl-kapak img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vl-oynat { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,0.55); }
+  .vl-oynat::after { content: ""; position: absolute; left: 18px; top: 13px; border-left: 15px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .vl-yazi { display: grid; gap: 0.3rem; font-size: 0.92rem; color: var(--soluk); }
+  .vl-yazi strong { color: var(--yazi); font-size: 1rem; line-height: 1.35; }
+  .vl-izle { color: var(--yesil); font-weight: 600; }
+  @media (max-width: 560px) { .vl-kart { grid-template-columns: 1fr; } }
+</style>

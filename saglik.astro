@@ -1,0 +1,12 @@
+---
+import ListeSayfasi from "../layouts/ListeSayfasi.astro";
+
+const konular = [
+  { id: "beslenme", baslik: "Beslenme", makaleler: [{ baslik: "Sağlıklı Beslenmenin Temelleri", adres: "/saglik/beslenme" }] },
+  { id: "hareket", baslik: "Hareket", makaleler: [{ baslik: "Haftada Ne Kadar Hareket Yeterli?", adres: "/saglik/hareket" }] },
+  { id: "uyku", baslik: "Uyku", makaleler: [{ baslik: "İyi Uyku İçin Pratik Öneriler", adres: "/saglik/uyku" }] },
+  { id: "su", baslik: "Su", makaleler: [{ baslik: "Günde Ne Kadar Sıvı Almalıyız?", adres: "/saglik/su" }] },
+];
+---
+
+<ListeSayfasi baslik="Sağlık ve Yaşam" altYazi="Beslenme, hareket, uyku ve su üzerine kısa rehberler." konular={konular} />

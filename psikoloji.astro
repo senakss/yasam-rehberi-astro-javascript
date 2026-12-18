@@ -1,0 +1,44 @@
+---
+import ListeSayfasi from "../layouts/ListeSayfasi.astro";
+
+const konular = [
+  {
+    id: "iliskiler",
+    baslik: "İlişkiler ve İletişim",
+    makaleler: [
+      { baslik: "Sağlıklı İlişkiler İçin İletişim Alışkanlıkları", adres: "/psikoloji/iliskilerde-iletisim" },
+      { baslik: "Yalnızlık ve Sosyal Bağlar: Bağ Kurmak Neden Önemli?", adres: "/psikoloji/yalnizlik-ve-sosyal-baglar" },
+      { baslik: "Sağlıklı Sınırlar Koymak: Hayır Diyebilmek", adres: "/psikoloji/saglikli-sinirlar-koymak" },
+    ],
+  },
+  {
+    id: "duygu-stres",
+    baslik: "Duygu Durum ve Stres",
+    makaleler: [
+      { baslik: "Yas ve Melankoli: Kayıp Karşısında İnsan Zihni", adres: "/psikoloji/yas-ve-melankoli" },
+      { baslik: "Stresle Başa Çıkmak: Günlük Hayatta Uygulanabilir Adımlar", adres: "/psikoloji/stresle-basa-cikma" },
+      { baslik: "Kaygı ve Panik Atak: Belirtiler ve Ne Zaman Destek Almalı?", adres: "/psikoloji/kaygi-ve-panik" },
+    ],
+  },
+  {
+    id: "cocuk-ergen",
+    baslik: "Çocuk ve Ergen Psikolojisi",
+    makaleler: [
+      { baslik: "Ergenlerde Ruh Sağlığı: Bilmemiz Gerekenler", adres: "/psikoloji/cocuk-ve-ergen-ruh-sagligi" },
+      { baslik: "Çocuklarda Oyun ve Gelişim: Oyun Neden Bu Kadar Önemli?", adres: "/psikoloji/cocuklarda-oyun-ve-gelisim" },
+      { baslik: "Ergenlerde Ekran ve Sosyal Medya Kullanımı: Aileler Ne Yapabilir?", adres: "/psikoloji/ergenlerde-ekran-kullanimi" },
+    ],
+  },
+  {
+    id: "terapi",
+    baslik: "Terapi ve Bilimsel Yaklaşımlar",
+    makaleler: [
+      { baslik: "Benlik ve Alt Benlik: İd, Ego ve Süperego", adres: "/psikoloji/id-ego-superego" },
+      { baslik: "Bilişsel Davranışçı Terapi (BDT) Nedir?", adres: "/psikoloji/bilissel-davranisci-terapi" },
+      { baslik: "Terapi Türleri ve Doğru Terapisti Seçmek", adres: "/psikoloji/terapi-turleri-ve-terapist-secimi" },
+    ],
+  },
+];
+---
+
+<ListeSayfasi baslik="Psikoloji" altYazi="Zihin ve ruh sağlığı üzerine yazılar." konular={konular} />

@@ -7,9 +7,12 @@ https://yasamrehberi.site/
 
 Domain'in (.site) süresi geçerse diye ekranları ekledim:
 
+
+## Ekranlar
+
 | Ana Sayfa | Hakkımızda | İçerikler | Araçlar |
 | :---: | :---: | :---: | :---: |
-| <img src="anasayfa.png" width="200" /> | <img src="hakkımızda.png" width="200" /> | <img src="içerikler.png" width="200" /> | <img src="araçlar.png" width="200" /> |
+| <img src="anasayfa.png" width="200" /> | <img src="hakkımızda.png" width="200" /> | <img src="icerikler.png" width="200" /> | <img src="araclar.png" width="200" /> |
 
 | Kaynak Ekleme | Kaynak Ekleme 2 | Uzmanlar | Uzman Adresleri |
 | :---: | :---: | :---: | :---: |
